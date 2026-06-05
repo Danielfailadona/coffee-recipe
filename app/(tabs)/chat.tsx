@@ -6,7 +6,6 @@ import {
   ActivityIndicator,
   FlatList,
   KeyboardAvoidingView,
-  Modal,
   Platform,
   StyleSheet,
   Text,
@@ -24,16 +23,10 @@ const SUGGESTIONS = [
 
 export default function ChatScreen() {
   const router = useRouter();
-  const { messages, typing, apiKey, loadKey, saveKey, sendMessage } = useChat();
+  const { messages, typing, sendMessage } = useChat();
   const [input, setInput] = useState("");
-  const [keyModal, setKeyModal] = useState(false);
-  const [keyInput, setKeyInput] = useState("");
   const [showSugg, setShowSugg] = useState(true);
   const listRef = useRef<FlatList>(null);
-
-  useEffect(() => {
-    loadKey();
-  }, []);
 
   function handleSend(text?: string) {
     const msg = (text || input).trim();
@@ -41,14 +34,6 @@ export default function ChatScreen() {
     setInput("");
     setShowSugg(false);
     sendMessage(msg);
-  }
-
-  function handleSaveKey() {
-    if (keyInput.trim()) {
-      saveKey(keyInput.trim());
-      setKeyInput("");
-    }
-    setKeyModal(false);
   }
 
   useEffect(() => {
@@ -77,12 +62,7 @@ export default function ChatScreen() {
             <Text style={styles.navSub}>Coffee AI Assistant</Text>
           </View>
         </View>
-        <TouchableOpacity
-          onPress={() => setKeyModal(true)}
-          style={styles.navBtn}
-        >
-          <Text style={styles.navBtnText}>🔑</Text>
-        </TouchableOpacity>
+
       </View>
 
       {/* Messages */}
@@ -171,42 +151,6 @@ export default function ChatScreen() {
         </TouchableOpacity>
       </View>
 
-      {/* API Key Modal */}
-      <Modal visible={keyModal} transparent animationType="fade">
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalBox}>
-            <Text style={styles.modalTitle}>Add Gemini API Key</Text>
-            <Text style={styles.modalDesc}>
-              Get a free key at aistudio.google.com
-            </Text>
-            <TextInput
-              style={styles.modalInput}
-              value={keyInput}
-              onChangeText={setKeyInput}
-              placeholder="Paste your API key here"
-              placeholderTextColor={colors.textLight}
-              secureTextEntry
-              multiline
-            />
-            <View style={styles.modalActions}>
-              <TouchableOpacity
-                style={[styles.modalBtn, styles.modalBtnCancel]}
-                onPress={() => setKeyModal(false)}
-              >
-                <Text style={styles.modalBtnText}>Cancel</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[styles.modalBtn, styles.modalBtnSave]}
-                onPress={handleSaveKey}
-              >
-                <Text style={[styles.modalBtnText, { color: colors.espresso }]}>
-                  Save
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </View>
-      </Modal>
     </KeyboardAvoidingView>
   );
 }
@@ -315,49 +259,4 @@ const styles = StyleSheet.create({
   },
   sendBtnDisabled: { opacity: 0.4 },
   sendIcon: { fontSize: 18, color: colors.espresso, fontWeight: "600" },
-
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: colors.overlay,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  modalBox: {
-    width: "80%",
-    backgroundColor: colors.roast,
-    borderRadius: 12,
-    padding: spacing.lg,
-    borderWidth: 1,
-    borderColor: colors.divider,
-  },
-  modalTitle: {
-    color: colors.cream,
-    fontSize: 18,
-    fontFamily: "serif",
-    marginBottom: spacing.sm,
-    fontWeight: "500",
-  },
-  modalDesc: {
-    color: colors.textLight,
-    fontSize: 13,
-    marginBottom: spacing.md,
-  },
-  modalInput: {
-    backgroundColor: colors.roastLight,
-    color: colors.cream,
-    padding: spacing.md,
-    borderRadius: 8,
-    marginBottom: spacing.lg,
-    minHeight: 80,
-  },
-  modalActions: { flexDirection: "row", gap: spacing.md },
-  modalBtn: {
-    flex: 1,
-    paddingVertical: 12,
-    borderRadius: 8,
-    alignItems: "center",
-  },
-  modalBtnCancel: { backgroundColor: colors.divider },
-  modalBtnSave: { backgroundColor: colors.gold },
-  modalBtnText: { color: colors.cream, fontSize: 14, fontWeight: "600" },
 });

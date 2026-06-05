@@ -1,4 +1,3 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useCallback, useState } from "react";
 
 interface Message {
@@ -13,7 +12,7 @@ interface HistoryItem {
 
 const GEMINI_URL =
   "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent";
-const KEY_STORAGE = "@maison_brew_gemini_key";
+const GEMINI_API_KEY = "API_KEY_HERE"; // Replace with your actual API key
 
 const SYSTEM_PROMPT = `You are Barista, a warm and knowledgeable coffee assistant for Maison Brew — a luxury coffee recipe app.
 You help users with:
@@ -33,21 +32,14 @@ export function useChat() {
     { role: "bot", text: WELCOME },
   ]);
   const [history, setHistory] = useState<HistoryItem[]>([]);
-  const [apiKey, setApiKeyState] = useState("");
+  const [apiKey] = useState(GEMINI_API_KEY);
   const [typing, setTyping] = useState(false);
-  const [keyLoaded, setKeyLoaded] = useState(false);
 
   const loadKey = useCallback(async () => {
-    if (keyLoaded) return;
-    const saved = await AsyncStorage.getItem(KEY_STORAGE);
-    if (saved) setApiKeyState(saved);
-    setKeyLoaded(true);
-  }, [keyLoaded]);
+    // Key is hardcoded — nothing to load
+  }, []);
 
-  const saveKey = useCallback(async (key: string) => {
-    const trimmed = key.trim();
-    setApiKeyState(trimmed);
-    await AsyncStorage.setItem(KEY_STORAGE, trimmed);
+  const saveKey = useCallback(async (_key: string) => {
     setMessages((prev) => [
       ...prev,
       {
