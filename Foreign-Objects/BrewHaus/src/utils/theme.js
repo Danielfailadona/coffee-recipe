@@ -7,18 +7,13 @@ export const colors = {
   goldLight:  '#e8c97a',
   cream:      '#f5efe6',
   parchment:  '#ede0cd',
-  mist:       '#f9f4ee',
-  textDark:   '#1a0f07',
-  textMid:    '#5c3d22',
   textLight:  '#9a7355',
+  textMid:    '#5c3d22',
   divider:    'rgba(192,127,58,0.25)',
-  danger:     '#c0453a',
   overlay:    'rgba(10,5,2,0.88)',
-};
-
-export const fonts = {
-  serif:      'serif',       // maps to system serif (closest to Playfair/Cormorant)
-  sansSerif:  'sans-serif',
+  danger:     '#c0453a',
+  success:    '#4caf82',
+  purple:     '#6c3fc5',
 };
 
 export const spacing = {

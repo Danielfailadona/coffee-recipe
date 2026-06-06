@@ -1,3 +1,4 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useCallback, useState } from "react";
 
 interface Message {
@@ -12,39 +13,45 @@ interface HistoryItem {
 
 const GEMINI_URL =
   "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent";
-const GEMINI_API_KEY = "API_KEY_HERE"; // Replace with your actual API key
+const KEY_STORAGE = "@brewhaus_gemini_key";
 
-const SYSTEM_PROMPT = `You are Barista, a warm and knowledgeable coffee assistant for Maison Brew — a luxury coffee recipe app.
-You help users with:
-- Coffee brewing techniques and tips
-- Explaining coffee terminology (espresso, ristretto, bloom, extraction, etc.)
-- Suggesting recipes based on preferences
-- Ingredient substitutions (milk alternatives, sweeteners, etc.)
-- Helping write ingredients and steps for new recipes
-- Pairing coffee with food
-Keep responses concise, elegant, and conversational. You have a refined but approachable tone — like a world-class barista who genuinely loves coffee.`;
+const SYSTEM_PROMPT = `You are Barista, a warm and knowledgeable AI assistant for BrewHaus — a luxury artisan coffee shop app.
+You help customers with:
+- Recommending drinks from the menu based on mood or taste preferences
+- Explaining coffee types, brewing methods, and ingredients
+- Suggesting food or drink pairings
+- Answering questions about caffeine, milk alternatives, and customizations
+- Helping customers decide what to order
+
+Keep responses concise, friendly, and elegant. You have the warmth of a great barista who genuinely loves coffee.
+If asked about prices or specific availability, mention that the customer can check the live menu in the app.`;
 
 const WELCOME =
-  "Good day! I'm Barista, your personal coffee guide. Ask me anything about brewing, techniques, or what to make next. ☕";
+  "Welcome to BrewHaus! ☕ I'm Barista, your personal coffee guide. What can I help you find today?";
 
 export function useChat() {
   const [messages, setMessages] = useState<Message[]>([
     { role: "bot", text: WELCOME },
   ]);
   const [history, setHistory] = useState<HistoryItem[]>([]);
-  const [apiKey] = useState(GEMINI_API_KEY);
+  const [apiKey, setApiKeyState] = useState("");
   const [typing, setTyping] = useState(false);
 
   const loadKey = useCallback(async () => {
-    // Key is hardcoded — nothing to load
+    const saved = await AsyncStorage.getItem(KEY_STORAGE);
+    const envKey = process.env.EXPO_PUBLIC_GEMINI_API_KEY ?? "";
+    setApiKeyState(saved || envKey);
   }, []);
 
-  const saveKey = useCallback(async (_key: string) => {
+  const saveKey = useCallback(async (key: string) => {
+    const trimmed = key.trim();
+    setApiKeyState(trimmed);
+    await AsyncStorage.setItem(KEY_STORAGE, trimmed);
     setMessages((prev) => [
       ...prev,
       {
         role: "bot",
-        text: "API key saved! I'm ready to help you craft the perfect cup.",
+        text: "API key saved! Ask me anything about our menu or coffee. ☕",
       },
     ]);
   }, []);
@@ -59,7 +66,7 @@ export function useChat() {
           { role: "user", text },
           {
             role: "bot",
-            text: "Please save your Gemini API key first using the key icon above.",
+            text: "Please save your Gemini API key first using the 🔑 button.",
           },
         ]);
         return;
@@ -92,7 +99,7 @@ export function useChat() {
 
         const reply =
           data.candidates?.[0]?.content?.parts?.[0]?.text ||
-          "I'm not sure about that. Try asking about a coffee technique or recipe!";
+          "I'm not sure about that — try asking about our menu!";
 
         setHistory((prev) => [
           ...prev,
@@ -102,7 +109,10 @@ export function useChat() {
       } catch (err: any) {
         setMessages((prev) => [
           ...prev,
-          { role: "bot", text: `Sorry, something went wrong: ${err.message}` },
+          {
+            role: "bot",
+            text: `Sorry, something went wrong: ${err.message}`,
+          },
         ]);
       } finally {
         setTyping(false);

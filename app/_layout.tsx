@@ -1,43 +1,59 @@
+import { AuthProvider, useAuth } from "@/src/hooks/useAuth";
 import { colors } from "@/utils/theme";
-import { Stack } from "expo-router";
+import { Stack, useRouter, useSegments } from "expo-router";
+import { useEffect } from "react";
+import { ActivityIndicator, View } from "react-native";
+
+function RootGate() {
+  const { session, profile, loading } = useAuth();
+  const segments = useSegments();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (loading) return;
+
+    const root = segments[0] as string;
+    const inAuth = root === "(auth)";
+    const inCustomer = root === "(customer)";
+    const inStaff = root === "(staff)";
+
+    if (!session) {
+      if (!inAuth) router.replace("/(auth)/login" as any);
+    } else if (profile?.role === "staff") {
+      if (!inStaff) router.replace("/(staff)" as any);
+    } else {
+      if (!inCustomer) router.replace("/(customer)" as any);
+    }
+  }, [session, profile, loading, segments]);
+
+  if (loading) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: colors.espresso,
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <ActivityIndicator color={colors.gold} size="large" />
+      </View>
+    );
+  }
+
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="(auth)" />
+      <Stack.Screen name="(customer)" />
+      <Stack.Screen name="(staff)" />
+    </Stack>
+  );
+}
 
 export default function RootLayout() {
   return (
-    <Stack
-      screenOptions={{
-        headerStyle: {
-          backgroundColor: colors.espresso,
-        },
-        headerTintColor: colors.cream,
-        headerTitleStyle: {
-          fontFamily: "serif",
-          fontSize: 18,
-          fontWeight: "500",
-        },
-        headerShadowVisible: false,
-      }}
-    >
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen
-        name="recipe/new"
-        options={{
-          title: "New Recipe",
-          presentation: "modal",
-        }}
-      />
-      <Stack.Screen
-        name="recipe/[id]"
-        options={{
-          title: "Recipe",
-        }}
-      />
-      <Stack.Screen
-        name="recipe/[id]/edit"
-        options={{
-          title: "Edit Recipe",
-          presentation: "modal",
-        }}
-      />
-    </Stack>
+    <AuthProvider>
+      <RootGate />
+    </AuthProvider>
   );
 }

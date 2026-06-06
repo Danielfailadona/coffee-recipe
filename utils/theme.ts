@@ -13,6 +13,8 @@ export const colors = {
   textLight: "#9a7355",
   divider: "rgba(192,127,58,0.25)",
   danger: "#c0453a",
+  success: "#4caf82",
+  purple: "#6c3fc5",
   overlay: "rgba(10,5,2,0.88)",
 };
 
