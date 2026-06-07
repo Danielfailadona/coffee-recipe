@@ -15,8 +15,31 @@ alter table public.profiles enable row level security;
 create policy "Users can view own profile"   on public.profiles for select using (auth.uid() = id);
 create policy "Users can update own profile" on public.profiles for update using (auth.uid() = id);
 create policy "Staff can view all profiles"  on public.profiles for select using (
-  exists (select 1 from public.profiles where id = auth.uid() and role = 'staff')
+  exists (select 1 from public.profiles where id = auth.uid() and role in ('staff','admin'))
 );
+
+-- Auto-create profile on signup (bypasses RLS — runs as security definer)
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer set search_path = public
+as $$
+begin
+  insert into public.profiles (id, full_name, email, role)
+  values (
+    new.id,
+    coalesce(new.raw_user_meta_data ->> 'full_name', split_part(new.email, '@', 1)),
+    new.email,
+    coalesce(new.raw_user_meta_data ->> 'role', 'customer')
+  );
+  return new;
+end;
+$$;
+
+create or replace trigger on_auth_user_created
+  after insert on auth.users
+  for each row
+  execute function public.handle_new_user();
 
 -- 2. MENU ITEMS
 create table public.menu_items (

@@ -22,14 +22,16 @@ export default function RegisterScreen() {
   const [password, setPassword] = useState("");
   const [role, setRole] = useState("customer");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   async function handleRegister() {
+    setError(null);
     if (!fullName || !email || !password) {
-      Alert.alert("Required", "Please fill in all fields.");
+      setError("Please fill in all fields.");
       return;
     }
     if (password.length < 6) {
-      Alert.alert("Weak Password", "Password must be at least 6 characters.");
+      setError("Password must be at least 6 characters.");
       return;
     }
     setLoading(true);
@@ -39,7 +41,7 @@ export default function RegisterScreen() {
         { text: "OK", onPress: () => router.replace("/(auth)/login" as any) },
       ]);
     } catch (e: any) {
-      Alert.alert("Registration Failed", e.message);
+      setError(e.message);
     } finally {
       setLoading(false);
     }
@@ -115,8 +117,14 @@ export default function RegisterScreen() {
             ))}
           </View>
 
+          {error && (
+            <View style={styles.errorBanner}>
+              <Text style={styles.errorText}>{error}</Text>
+            </View>
+          )}
+
           <TouchableOpacity
-            style={styles.btn}
+            style={[styles.btn, loading && { opacity: 0.6 }]}
             onPress={handleRegister}
             disabled={loading}
             activeOpacity={0.85}
@@ -208,6 +216,18 @@ const styles = StyleSheet.create({
   roleBtnActive: { backgroundColor: colors.gold, borderColor: colors.gold },
   roleBtnText: { color: colors.textLight, fontSize: 13 },
   roleBtnTextActive: { color: colors.espresso, fontWeight: "700" },
+  errorBanner: {
+    backgroundColor: "rgba(192,69,58,0.15)",
+    borderWidth: 1,
+    borderColor: colors.danger,
+    padding: spacing.md,
+    marginBottom: spacing.md,
+  },
+  errorText: {
+    color: colors.danger,
+    fontSize: 13,
+    lineHeight: 18,
+  },
   btn: {
     backgroundColor: colors.gold,
     paddingVertical: 16,

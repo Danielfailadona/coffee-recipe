@@ -67,6 +67,8 @@ export default function EditRecipeScreen() {
     try {
       await updateRecipe(recipe.id, data);
       router.back();
+    } catch (e: any) {
+      Alert.alert("Update Failed", e.message || "Could not update recipe");
     } finally {
       setSaving(false);
     }

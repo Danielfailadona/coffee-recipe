@@ -36,8 +36,12 @@ export default function RecipeDetailScreen() {
           text: "Remove",
           style: "destructive",
           onPress: async () => {
-            await deleteRecipe(recipe.id);
-            router.back();
+            try {
+              await deleteRecipe(recipe.id);
+              router.back();
+            } catch (e: any) {
+              Alert.alert("Error", e.message || "Failed to delete recipe");
+            }
           },
         },
       ],

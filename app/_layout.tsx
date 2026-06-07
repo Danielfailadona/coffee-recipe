@@ -14,6 +14,7 @@ function RootGate() {
 
     const root = segments[0] as string;
     const inAuth = root === "(auth)";
+    const inTabs = root === "(tabs)";
     const inCustomer = root === "(customer)";
     const inStaff = root === "(staff)";
 
@@ -22,7 +23,7 @@ function RootGate() {
     } else if (profile?.role === "staff") {
       if (!inStaff) router.replace("/(staff)" as any);
     } else {
-      if (!inCustomer) router.replace("/(customer)" as any);
+      if (!inCustomer && !inTabs) router.replace("/(tabs)" as any);
     }
   }, [session, profile, loading, segments]);
 
@@ -44,6 +45,7 @@ function RootGate() {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="(auth)" />
+      <Stack.Screen name="(tabs)" />
       <Stack.Screen name="(customer)" />
       <Stack.Screen name="(staff)" />
     </Stack>

@@ -3,6 +3,7 @@ import { colors, spacing } from "@/utils/theme";
 import { Link, useRouter } from "expo-router";
 import { useState } from "react";
 import {
+  ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Platform,
@@ -16,10 +17,28 @@ import {
 
 export default function LoginScreen() {
   const router = useRouter();
-  const { signIn } = useAuth();
+  const { signIn, testConnection } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [testing, setTesting] = useState(false);
+
+  async function handleTestConnection() {
+    setTesting(true);
+    try {
+      const ok = await testConnection();
+      Alert.alert(
+        ok ? "Connected ✅" : "Failed ❌",
+        ok
+          ? "Supabase is reachable and table exists."
+          : "Could not connect. Check your .env URL and anon key.",
+      );
+    } catch (e: any) {
+      Alert.alert("Error", e.message);
+    } finally {
+      setTesting(false);
+    }
+  }
 
   async function handleLogin() {
     if (!email || !password) {
@@ -88,6 +107,19 @@ export default function LoginScreen() {
             <Text style={styles.btnText}>
               {loading ? "Signing in…" : "Sign In"}
             </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.testBtn}
+            onPress={handleTestConnection}
+            disabled={testing}
+            activeOpacity={0.85}
+          >
+            {testing ? (
+              <ActivityIndicator color={colors.gold} size="small" />
+            ) : (
+              <Text style={styles.testBtnText}>Test Supabase Connection</Text>
+            )}
           </TouchableOpacity>
 
           <Link href={"/(auth)/register" as any} style={styles.link}>
@@ -184,4 +216,17 @@ const styles = StyleSheet.create({
   link: { alignItems: "center", marginTop: spacing.lg },
   linkText: { color: colors.textLight, fontSize: 13 },
   linkAccent: { color: colors.gold },
+  testBtn: {
+    borderWidth: 1,
+    borderColor: "rgba(212,168,67,0.3)",
+    paddingVertical: 10,
+    alignItems: "center",
+    marginTop: spacing.md,
+  },
+  testBtnText: {
+    color: colors.textLight,
+    fontSize: 9,
+    letterSpacing: 2,
+    textTransform: "uppercase",
+  },
 });

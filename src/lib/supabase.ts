@@ -49,3 +49,9 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON, {
     detectSessionInUrl: false,
   },
 });
+
+export async function checkConnection() {
+  const { error } = await supabase.from("menu_items").select("id", { count: "exact", head: true });
+  if (error) throw new Error(`Supabase connection failed: ${error.message}`);
+  return true;
+}

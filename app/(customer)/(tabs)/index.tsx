@@ -80,7 +80,7 @@ export default function CustomerDashboard() {
             onPress={() =>
               router.push({
                 pathname: "/(customer)/order/[id]" as any,
-                params: { id: order.id, orderData: JSON.stringify(order) },
+                params: { id: order.id },
               })
             }
           >
@@ -122,7 +122,7 @@ export default function CustomerDashboard() {
               onPress={() =>
                 router.push({
                   pathname: "/(customer)/order/[id]" as any,
-                  params: { id: order.id, orderData: JSON.stringify(order) },
+                  params: { id: order.id },
                 })
               }
             >

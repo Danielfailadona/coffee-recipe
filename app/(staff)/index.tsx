@@ -43,7 +43,16 @@ export default function StaffDashboard() {
     if (!next) return;
     Alert.alert("Update Status", `Mark as "${next}"?`, [
       { text: "Cancel", style: "cancel" },
-      { text: "Confirm", onPress: () => updateOrderStatus(order.id, next) },
+      {
+        text: "Confirm",
+        onPress: async () => {
+          try {
+            await updateOrderStatus(order.id, next);
+          } catch (e: any) {
+            Alert.alert("Error", e.message || "Failed to update status");
+          }
+        },
+      },
     ]);
   }
 

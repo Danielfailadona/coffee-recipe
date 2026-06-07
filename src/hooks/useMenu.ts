@@ -13,14 +13,17 @@ export interface MenuItem {
 export function useMenu() {
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   async function fetchMenu() {
     setLoading(true);
-    const { data } = await supabase
+    setError(null);
+    const { data, error } = await supabase
       .from("menu_items")
       .select("*")
       .eq("available", true)
       .order("category");
+    if (error) setError(error.message);
     setMenuItems(data || []);
     setLoading(false);
   }
@@ -45,5 +48,5 @@ export function useMenu() {
     await fetchMenu();
   }
 
-  return { menuItems, loading, addMenuItem, updateMenuItem, toggleAvailability, refetch: fetchMenu };
+  return { menuItems, loading, error, addMenuItem, updateMenuItem, toggleAvailability, refetch: fetchMenu };
 }

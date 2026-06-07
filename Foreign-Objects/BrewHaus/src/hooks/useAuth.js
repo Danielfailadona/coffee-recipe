@@ -37,17 +37,14 @@ export function AuthProvider({ children }) {
   }
 
   async function signUp(email, password, fullName, role = 'customer') {
-    const { data, error } = await supabase.auth.signUp({ email, password });
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name: fullName, role },
+      },
+    });
     if (error) throw error;
-    // Insert profile row
-    if (data.user) {
-      await supabase.from('profiles').insert({
-        id:        data.user.id,
-        full_name: fullName,
-        email,
-        role,
-      });
-    }
     return data;
   }
 

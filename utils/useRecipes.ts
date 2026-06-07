@@ -9,6 +9,7 @@ export function useRecipes() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [loading, setLoading] = useState(true);
   const [nextId, setNextId] = useState(4);
+  const [error, setError] = useState<string | null>(null);
 
   // Load from storage on mount
   useEffect(() => {
@@ -41,7 +42,13 @@ export function useRecipes() {
       const updated = [recipe, ...recipes];
       setRecipes(updated);
       setNextId(nextId + 1);
-      await persist(updated, nextId + 1);
+      setError(null);
+      try {
+        await persist(updated, nextId + 1);
+      } catch (e: any) {
+        setError(e.message || "Failed to save recipe");
+        throw e;
+      }
       return recipe;
     },
     [recipes, nextId, persist],
@@ -51,7 +58,13 @@ export function useRecipes() {
     async (id: number, data: Partial<Recipe>) => {
       const updated = recipes.map((r) => (r.id === id ? { ...r, ...data } : r));
       setRecipes(updated);
-      await persist(updated, nextId);
+      setError(null);
+      try {
+        await persist(updated, nextId);
+      } catch (e: any) {
+        setError(e.message || "Failed to update recipe");
+        throw e;
+      }
     },
     [recipes, nextId, persist],
   );
@@ -60,10 +73,16 @@ export function useRecipes() {
     async (id: number) => {
       const updated = recipes.filter((r) => r.id !== id);
       setRecipes(updated);
-      await persist(updated, nextId);
+      setError(null);
+      try {
+        await persist(updated, nextId);
+      } catch (e: any) {
+        setError(e.message || "Failed to delete recipe");
+        throw e;
+      }
     },
     [recipes, nextId, persist],
   );
 
-  return { recipes, loading, addRecipe, updateRecipe, deleteRecipe };
+  return { recipes, loading, error, addRecipe, updateRecipe, deleteRecipe };
 }

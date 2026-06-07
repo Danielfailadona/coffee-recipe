@@ -1,8 +1,8 @@
-import { useOrders } from "@/src/hooks/useOrders";
+import { useOrders, type Order } from "@/src/hooks/useOrders";
 import { colors, spacing } from "@/utils/theme";
 import { shareReceipt } from "@/utils/receipt";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -23,15 +23,20 @@ const STATUS_COLORS: Record<string, string> = {
 
 export default function OrderDetailScreen() {
   const router = useRouter();
-  const { id, orderData } = useLocalSearchParams<{
-    id: string;
-    orderData?: string;
-  }>();
-  const { cancelOrder } = useOrders();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { fetchOrderById, cancelOrder } = useOrders();
+  const [order, setOrder] = useState<Order | null>(null);
+  const [fetching, setFetching] = useState(true);
   const [downloading, setDownloading] = useState(false);
 
-  const initialOrder = orderData ? JSON.parse(orderData) : null;
-  const order = initialOrder;
+  useEffect(() => {
+    if (!id) return;
+    setFetching(true);
+    fetchOrderById(id)
+      .then(setOrder)
+      .catch(() => setOrder(null))
+      .finally(() => setFetching(false));
+  }, [id]);
 
   async function handleDownload() {
     setDownloading(true);
@@ -55,11 +60,28 @@ export default function OrderDetailScreen() {
         text: "Yes, Cancel",
         style: "destructive",
         onPress: async () => {
-          await cancelOrder(order.id);
-          router.back();
+          try {
+            await cancelOrder(order.id);
+            router.back();
+          } catch (e: any) {
+            Alert.alert("Error", e.message || "Failed to cancel order");
+          }
         },
       },
     ]);
+  }
+
+  if (fetching) {
+    return (
+      <View
+        style={[
+          styles.container,
+          { alignItems: "center", justifyContent: "center" },
+        ]}
+      >
+        <ActivityIndicator color={colors.gold} size="large" />
+      </View>
+    );
   }
 
   if (!order) {

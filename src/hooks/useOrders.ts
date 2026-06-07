@@ -99,5 +99,22 @@ export function useOrders(userId: string | null = null) {
     await fetchOrders();
   }
 
-  return { orders, loading, error, placeOrder, updateOrderStatus, cancelOrder, refetch: fetchOrders };
+  async function fetchOrderById(orderId: string) {
+    const { data, error } = await supabase
+      .from("orders")
+      .select(`
+        *,
+        order_items (
+          *,
+          menu_items ( name, price, category )
+        ),
+        profiles ( full_name, email )
+      `)
+      .eq("id", orderId)
+      .single();
+    if (error) throw error;
+    return data as Order;
+  }
+
+  return { orders, loading, error, placeOrder, updateOrderStatus, cancelOrder, refetch: fetchOrders, fetchOrderById };
 }

@@ -1,7 +1,7 @@
-import { CATEGORIES, DIFFICULTIES, Recipe } from "@/data/recipes";
+import { CATEGORIES, DIFFICULTIES } from "@/data/recipes";
 import { colors, spacing } from "@/utils/theme";
 import { useRecipes } from "@/utils/useRecipes";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
   Alert,
@@ -15,28 +15,18 @@ import {
   View,
 } from "react-native";
 
-export default function RecipeFormScreen() {
+export default function NewRecipeScreen() {
   const router = useRouter();
-  const { id } = useLocalSearchParams<{ id?: string }>();
-  const isEditing = !!id;
+  const { addRecipe } = useRecipes();
 
-  const { recipes, addRecipe, updateRecipe } = useRecipes();
-  const recipe = isEditing
-    ? recipes.find((r) => r.id === parseInt(id!))
-    : undefined;
-
-  const [name, setName] = useState(recipe?.name || "");
-  const [category, setCategory] = useState(recipe?.category || "Espresso");
-  const [description, setDescription] = useState(recipe?.description || "");
-  const [time, setTime] = useState(recipe?.time || "");
-  const [serves, setServes] = useState(recipe?.serves || "");
-  const [difficulty, setDifficulty] = useState(
-    recipe?.difficulty || "Beginner",
-  );
-  const [ingredients, setIngredients] = useState(
-    recipe?.ingredients?.join("\n") || "",
-  );
-  const [steps, setSteps] = useState(recipe?.steps?.join("\n") || "");
+  const [name, setName] = useState("");
+  const [category, setCategory] = useState("Espresso");
+  const [description, setDescription] = useState("");
+  const [time, setTime] = useState("");
+  const [serves, setServes] = useState("");
+  const [difficulty, setDifficulty] = useState("Beginner");
+  const [ingredients, setIngredients] = useState("");
+  const [steps, setSteps] = useState("");
   const [saving, setSaving] = useState(false);
 
   async function handleSave() {
@@ -45,30 +35,27 @@ export default function RecipeFormScreen() {
       return;
     }
     setSaving(true);
-    const data = {
-      name: name.trim(),
-      category,
-      description:
-        description.trim() || "A carefully crafted specialty coffee.",
-      time: time.trim() || "—",
-      serves: serves.trim() || "—",
-      difficulty,
-      ingredients: ingredients
-        .split("\n")
-        .map((s) => s.trim())
-        .filter(Boolean),
-      steps: steps
-        .split("\n")
-        .map((s) => s.trim())
-        .filter(Boolean),
-    };
     try {
-      if (isEditing && recipe) {
-        await updateRecipe(recipe.id, data);
-      } else {
-        await addRecipe(data as Omit<Recipe, "id">);
-      }
+      await addRecipe({
+        name: name.trim(),
+        category,
+        description:
+          description.trim() || "A carefully crafted specialty coffee.",
+        time: time.trim() || "—",
+        serves: serves.trim() || "—",
+        difficulty,
+        ingredients: ingredients
+          .split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean),
+        steps: steps
+          .split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean),
+      });
       router.back();
+    } catch (e: any) {
+      Alert.alert("Save Failed", e.message || "Could not save recipe");
     } finally {
       setSaving(false);
     }
@@ -84,9 +71,7 @@ export default function RecipeFormScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.navBtn}>
           <Text style={styles.navBtnText}>← Cancel</Text>
         </TouchableOpacity>
-        <Text style={styles.navTitle}>
-          {isEditing ? "Edit Recipe" : "New Recipe"}
-        </Text>
+        <Text style={styles.navTitle}>New Recipe</Text>
         <TouchableOpacity
           onPress={handleSave}
           style={styles.navBtn}
@@ -102,9 +87,7 @@ export default function RecipeFormScreen() {
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles.eyebrow}>
-          {isEditing ? "Edit Creation" : "New Creation"}
-        </Text>
+        <Text style={styles.eyebrow}>New Creation</Text>
 
         {/* Name */}
         <View style={styles.field}>
@@ -247,7 +230,7 @@ export default function RecipeFormScreen() {
           activeOpacity={0.85}
         >
           <Text style={styles.saveBtnText}>
-            {saving ? "Saving…" : isEditing ? "Update Recipe" : "Save Recipe"}
+            {saving ? "Saving…" : "Save Recipe"}
           </Text>
         </TouchableOpacity>
       </ScrollView>

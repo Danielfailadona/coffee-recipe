@@ -25,7 +25,13 @@ export default function Index() {
       {
         text: "Remove",
         style: "destructive",
-        onPress: () => deleteRecipe(id),
+        onPress: async () => {
+          try {
+            await deleteRecipe(id);
+          } catch (e: any) {
+            Alert.alert("Error", e.message || "Failed to delete recipe");
+          }
+        },
       },
     ]);
   }
