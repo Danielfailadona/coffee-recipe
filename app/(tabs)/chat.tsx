@@ -44,7 +44,7 @@ export default function ChatScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: colors.espresso }}
+      style={styles.container}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
       keyboardVerticalOffset={0}
     >
@@ -156,6 +156,7 @@ export default function ChatScreen() {
 }
 
 const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.espresso },
   navBar: {
     flexDirection: "row",
     justifyContent: "space-between",

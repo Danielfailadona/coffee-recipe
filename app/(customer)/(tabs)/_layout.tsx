@@ -1,6 +1,6 @@
 import { colors } from "@/utils/theme";
 import { Tabs } from "expo-router";
-import { Text } from "react-native";
+import { StyleSheet, Text } from "react-native";
 
 const ICONS: Record<string, string> = {
   index: "\u2302",
@@ -29,7 +29,7 @@ export default function CustomerTabLayout() {
           marginTop: 2,
         },
         tabBarIcon: ({ color }) => (
-          <Text style={{ color, fontSize: 18 }}>{ICONS[route.name] || "?"}</Text>
+          <Text style={[styles.tabIcon, { color }]}>{ICONS[route.name] || "?"}</Text>
         ),
       })}
     >
@@ -54,3 +54,7 @@ export default function CustomerTabLayout() {
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  tabIcon: { fontSize: 18 },
+});

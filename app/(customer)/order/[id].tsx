@@ -73,12 +73,7 @@ export default function OrderDetailScreen() {
 
   if (fetching) {
     return (
-      <View
-        style={[
-          styles.container,
-          { alignItems: "center", justifyContent: "center" },
-        ]}
-      >
+      <View style={[styles.container, styles.centered]}>
         <ActivityIndicator color={colors.gold} size="large" />
       </View>
     );
@@ -86,13 +81,8 @@ export default function OrderDetailScreen() {
 
   if (!order) {
     return (
-      <View
-        style={[
-          styles.container,
-          { alignItems: "center", justifyContent: "center" },
-        ]}
-      >
-        <Text style={{ color: colors.cream }}>Order not found</Text>
+      <View style={[styles.container, styles.centered]}>
+        <Text style={styles.notFoundTxt}>Order not found</Text>
       </View>
     );
   }
@@ -104,14 +94,14 @@ export default function OrderDetailScreen() {
           <Text style={styles.back}>← Back</Text>
         </TouchableOpacity>
         <Text style={styles.navTitle}>Order Detail</Text>
-        <View style={{ width: 60 }} />
+        <View style={styles.navSpacer} />
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.receiptCard}>
           <View style={styles.receiptHeader}>
             <Text style={styles.shopName}>
-              Brew<Text style={{ color: colors.gold }}>Haus</Text>
+              Brew<Text style={styles.goldText}>Haus</Text>
             </Text>
             <Text style={styles.receiptSub}>Official Receipt</Text>
           </View>
@@ -211,6 +201,10 @@ export default function OrderDetailScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.espresso },
+  centered: { alignItems: "center", justifyContent: "center" },
+  notFoundTxt: { color: colors.cream },
+  navSpacer: { width: 60 },
+  goldText: { color: colors.gold },
   navBar: {
     flexDirection: "row",
     justifyContent: "space-between",

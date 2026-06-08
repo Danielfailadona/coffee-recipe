@@ -56,7 +56,7 @@ export default function ChatScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: colors.espresso }}
+      style={styles.container}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <View style={styles.header}>
@@ -185,9 +185,9 @@ export default function ChatScreen() {
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => setKeyModal(false)}
-              style={{ marginTop: spacing.md, alignItems: "center" }}
+              style={styles.cancelBtn}
             >
-              <Text style={{ color: colors.textLight }}>Cancel</Text>
+              <Text style={styles.cancelBtnTxt}>Cancel</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -197,6 +197,7 @@ export default function ChatScreen() {
 }
 
 const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.espresso },
   header: {
     flexDirection: "row",
     alignItems: "center",
@@ -345,4 +346,6 @@ const styles = StyleSheet.create({
     textTransform: "uppercase",
     fontWeight: "700",
   },
+  cancelBtn: { marginTop: spacing.md, alignItems: "center" },
+  cancelBtnTxt: { color: colors.textLight },
 });

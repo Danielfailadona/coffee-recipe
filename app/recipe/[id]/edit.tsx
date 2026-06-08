@@ -76,7 +76,7 @@ export default function EditRecipeScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: colors.espresso }}
+      style={styles.container}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       {/* Nav bar */}
@@ -167,7 +167,7 @@ export default function EditRecipeScreen() {
               placeholderTextColor={colors.textLight}
             />
           </View>
-          <View style={{ width: spacing.md }} />
+          <View style={styles.spacer} />
           <View style={[styles.field, { flex: 1 }]}>
             <Text style={styles.label}>Serves</Text>
             <TextInput
@@ -253,6 +253,7 @@ export default function EditRecipeScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.espresso },
+  spacer: { width: spacing.md },
   notFound: {
     color: colors.cream,
     fontSize: 16,

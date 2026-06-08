@@ -61,7 +61,7 @@ export default function Index() {
               <Text style={styles.subtitle}>
                 Your private compendium of exceptional coffee
               </Text>
-              <GoldDivider style={{ marginTop: spacing.xl }} />
+              <GoldDivider style={styles.headerDivider} />
             </View>
 
             {/* Add button */}
@@ -117,6 +117,7 @@ export default function Index() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.espresso },
+  headerDivider: { marginTop: spacing.xl },
   loader: {
     flex: 1,
     backgroundColor: colors.espresso,

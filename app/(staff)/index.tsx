@@ -100,7 +100,7 @@ export default function StaffDashboard() {
       </View>
 
       {loading ? (
-        <ActivityIndicator color={colors.gold} style={{ marginTop: 40 }} />
+        <ActivityIndicator color={colors.gold} style={styles.loader} />
       ) : (
         <FlatList
           data={filtered}
@@ -185,6 +185,7 @@ export default function StaffDashboard() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.espresso },
+  loader: { marginTop: 40 },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",

@@ -63,7 +63,7 @@ export default function NewRecipeScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: colors.espresso }}
+      style={styles.container}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       {/* Nav bar */}
@@ -154,7 +154,7 @@ export default function NewRecipeScreen() {
               placeholderTextColor={colors.textLight}
             />
           </View>
-          <View style={{ width: spacing.md }} />
+          <View style={styles.spacer} />
           <View style={[styles.field, { flex: 1 }]}>
             <Text style={styles.label}>Serves</Text>
             <TextInput
@@ -239,6 +239,7 @@ export default function NewRecipeScreen() {
 }
 
 const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.espresso },
   navBar: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -289,6 +290,7 @@ const styles = StyleSheet.create({
   },
 
   row: { flexDirection: "row" },
+  spacer: { width: spacing.md },
 
   pillScroll: { marginHorizontal: -spacing.lg, paddingHorizontal: spacing.lg },
   pill: {

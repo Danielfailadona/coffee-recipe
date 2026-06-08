@@ -2,7 +2,7 @@ import { AuthProvider, useAuth } from "@/src/hooks/useAuth";
 import { colors } from "@/utils/theme";
 import { Stack, useRouter, useSegments } from "expo-router";
 import { useEffect } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
 
 function RootGate() {
   const { session, profile, loading } = useAuth();
@@ -29,14 +29,7 @@ function RootGate() {
 
   if (loading) {
     return (
-      <View
-        style={{
-          flex: 1,
-          backgroundColor: colors.espresso,
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+      <View style={styles.loadingContainer}>
         <ActivityIndicator color={colors.gold} size="large" />
       </View>
     );
@@ -59,3 +52,12 @@ export default function RootLayout() {
     </AuthProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  loadingContainer: {
+    flex: 1,
+    backgroundColor: colors.espresso,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+});
