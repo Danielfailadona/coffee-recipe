@@ -1,6 +1,7 @@
 import { colors } from "@/utils/theme";
 import { Tabs } from "expo-router";
 import { StyleSheet, Text } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const ICONS: Record<string, string> = {
   index: "\u2302",
@@ -9,6 +10,7 @@ const ICONS: Record<string, string> = {
 };
 
 export default function CustomerTabLayout() {
+  const insets = useSafeAreaInsets();
   return (
     <Tabs
       screenOptions={({ route }) => ({
@@ -17,8 +19,8 @@ export default function CustomerTabLayout() {
           backgroundColor: colors.roast,
           borderTopColor: colors.divider,
           borderTopWidth: 1,
-          height: 64,
-          paddingBottom: 10,
+          height: 64 + insets.bottom,
+          paddingBottom: Math.max(10, insets.bottom),
         },
         tabBarActiveTintColor: colors.gold,
         tabBarInactiveTintColor: colors.textLight,
