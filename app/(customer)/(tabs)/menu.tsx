@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
   qtyNum: { color: colors.cream, fontSize: 16, minWidth: 20, textAlign: "center" },
   cartBar: {
     position: "absolute",
-    bottom: 16,
+    bottom: 80,
     left: spacing.lg,
     right: spacing.lg,
     backgroundColor: colors.gold,
@@ -237,10 +237,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     padding: spacing.lg,
     elevation: 8,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4,
-    shadowRadius: 8,
+    boxShadow: "0px 4px 8px rgba(0,0,0,0.4)",
   },
   cartBadge: {
     backgroundColor: colors.espresso,

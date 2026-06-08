@@ -4,6 +4,22 @@
 --  Safe to re-run — all statements are idempotent
 -- ═══════════════════════════════════════════════
 
+-- ═══════════════════════════════════════════════
+--  HELPER: security-definer role check
+--  Bypasses RLS so it never triggers recursion.
+-- ═══════════════════════════════════════════════
+create or replace function public.is_staff_or_admin()
+returns boolean
+language sql
+stable
+security definer
+as $$
+  select exists (
+    select 1 from public.profiles
+    where id = auth.uid() and role in ('staff', 'admin')
+  );
+$$;
+
 -- 1. PROFILES (extends Supabase auth.users)
 create table if not exists public.profiles (
   id         uuid references auth.users on delete cascade primary key,
@@ -14,15 +30,13 @@ create table if not exists public.profiles (
 );
 alter table public.profiles enable row level security;
 
-drop policy if exists "Users can view own profile" on public.profiles;
-drop policy if exists "Users can update own profile" on public.profiles;
-drop policy if exists "Staff can view all profiles"  on public.profiles;
+drop policy if exists "Users can view own profile"     on public.profiles;
+drop policy if exists "Users can update own profile"   on public.profiles;
+drop policy if exists "Staff can view all profiles"    on public.profiles;
 
-create policy "Users can view own profile"   on public.profiles for select using (auth.uid() = id);
-create policy "Users can update own profile" on public.profiles for update using (auth.uid() = id);
-create policy "Staff can view all profiles"  on public.profiles for select using (
-  exists (select 1 from public.profiles where id = auth.uid() and role in ('staff','admin'))
-);
+create policy "Users can view own profile"     on public.profiles for select using (auth.uid() = id);
+create policy "Users can update own profile"   on public.profiles for update using (auth.uid() = id);
+create policy "Staff can view all profiles"    on public.profiles for select using (public.is_staff_or_admin());
 
 -- Auto-create profile on signup (bypasses RLS — runs as security definer)
 create or replace function public.handle_new_user()
@@ -64,9 +78,7 @@ drop policy if exists "Anyone can view available menu items" on public.menu_item
 drop policy if exists "Staff can manage menu items"          on public.menu_items;
 
 create policy "Anyone can view available menu items" on public.menu_items for select using (available = true);
-create policy "Staff can manage menu items"          on public.menu_items for all using (
-  exists (select 1 from public.profiles where id = auth.uid() and role in ('staff','admin'))
-);
+create policy "Staff can manage menu items"          on public.menu_items for all using (public.is_staff_or_admin());
 
 -- 3. ORDERS
 create table if not exists public.orders (
@@ -89,12 +101,8 @@ drop policy if exists "Staff update order status" on public.orders;
 create policy "Customers view own orders" on public.orders for select using (auth.uid() = user_id);
 create policy "Customers create orders"   on public.orders for insert with check (auth.uid() = user_id);
 create policy "Customers cancel orders"   on public.orders for update using (auth.uid() = user_id and status = 'pending');
-create policy "Staff view all orders"     on public.orders for select using (
-  exists (select 1 from public.profiles where id = auth.uid() and role in ('staff','admin'))
-);
-create policy "Staff update order status" on public.orders for update using (
-  exists (select 1 from public.profiles where id = auth.uid() and role in ('staff','admin'))
-);
+create policy "Staff view all orders"     on public.orders for select using (public.is_staff_or_admin());
+create policy "Staff update order status" on public.orders for update using (public.is_staff_or_admin());
 
 -- 4. ORDER ITEMS
 create table if not exists public.order_items (
@@ -117,9 +125,7 @@ create policy "Customers view own order items" on public.order_items for select 
 create policy "Customers insert order items" on public.order_items for insert with check (
   exists (select 1 from public.orders where id = order_id and user_id = auth.uid())
 );
-create policy "Staff view all order items" on public.order_items for select using (
-  exists (select 1 from public.profiles where id = auth.uid() and role in ('staff','admin'))
-);
+create policy "Staff view all order items" on public.order_items for select using (public.is_staff_or_admin());
 
 -- ═══════════════════════════════════════════════
 --  SEED: Sample Menu Items
