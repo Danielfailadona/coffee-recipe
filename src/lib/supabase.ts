@@ -28,14 +28,39 @@ function createStorage() {
       },
     };
   }
-  // Native — import AsyncStorage at runtime to avoid SSR crash
+
+  const store = new Map<string, string>();
+
+  // Try AsyncStorage — if native module is missing, silently fall back to memory
+  let asyncModule: any = null;
   try {
-    const AsyncStorage = require("@react-native-async-storage/async-storage")
-      .default;
-    return AsyncStorage;
-  } catch {
-    return undefined;
-  }
+    asyncModule = require("@react-native-async-storage/async-storage").default;
+  } catch {}
+
+  return {
+    getItem: async (key: string) => {
+      if (asyncModule) {
+        try {
+          const val = await asyncModule.getItem(key);
+          store.set(key, val);
+          return val;
+        } catch {}
+      }
+      return store.get(key) ?? null;
+    },
+    setItem: async (key: string, value: string) => {
+      store.set(key, value);
+      if (asyncModule) {
+        try { await asyncModule.setItem(key, value); } catch {}
+      }
+    },
+    removeItem: async (key: string) => {
+      store.delete(key);
+      if (asyncModule) {
+        try { await asyncModule.removeItem(key); } catch {}
+      }
+    },
+  };
 }
 
 const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL ?? "";
