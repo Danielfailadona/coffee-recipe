@@ -38,8 +38,15 @@ function createStorage() {
   }
 }
 
-const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL ?? "https://YOUR_PROJECT_ID.supabase.co";
-const SUPABASE_ANON = process.env.EXPO_PUBLIC_SUPABASE_ANON ?? "YOUR_ANON_PUBLIC_KEY";
+const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL ?? "";
+const SUPABASE_ANON = process.env.EXPO_PUBLIC_SUPABASE_ANON ?? "";
+
+if (!SUPABASE_URL || !SUPABASE_ANON) {
+  console.error(
+    "[BrewHaus] Missing Supabase env vars — check .env file and restart dev server",
+    { urlSet: !!SUPABASE_URL, anonSet: !!SUPABASE_ANON },
+  );
+}
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON, {
   auth: {
@@ -51,7 +58,7 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON, {
 });
 
 export async function checkConnection() {
-  const { error } = await supabase.from("menu_items").select("id", { count: "exact", head: true });
+  const { error } = await supabase.auth.getSession();
   if (error) throw new Error(`Supabase connection failed: ${error.message}`);
   return true;
 }

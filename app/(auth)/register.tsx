@@ -36,11 +36,13 @@ export default function RegisterScreen() {
     }
     setLoading(true);
     try {
-      await signUp(email.trim(), password, fullName.trim(), role);
+      const result = await signUp(email.trim(), password, fullName.trim(), role);
+      console.log("[Register] signUp succeeded, full response:", JSON.stringify(result, null, 2));
       Alert.alert("Account Created!", "Check your email to confirm your account, then sign in.", [
         { text: "OK", onPress: () => router.replace("/(auth)/login" as any) },
       ]);
     } catch (e: any) {
+      console.error("[Register] signUp failed:", e.message, e);
       setError(e.message);
     } finally {
       setLoading(false);

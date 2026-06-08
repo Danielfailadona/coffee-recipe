@@ -47,9 +47,11 @@ export default function LoginScreen() {
     }
     setLoading(true);
     try {
-      await signIn(email.trim(), password);
+      const result = await signIn(email.trim(), password);
+      console.log("[Login] signIn succeeded, user:", result.user?.email, "session:", !!result.session);
       router.replace("/(customer)" as any);
     } catch (e: any) {
+      console.error("[Login] signIn failed:", e.message, e);
       Alert.alert("Login Failed", e.message);
     } finally {
       setLoading(false);

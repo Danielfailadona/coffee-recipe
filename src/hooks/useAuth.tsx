@@ -80,24 +80,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         data: { full_name: fullName, role },
       },
     });
+
+    console.log("[signUp] raw Supabase response:", JSON.stringify({ data, error }, null, 2));
+
     if (error) {
-      console.error("signUp error:", error);
+      console.error("[signUp] Supabase error object:", error);
       throw new Error(mapAuthError(error.message));
     }
 
     if (!data.user) {
-      console.error("signUp: no user returned from supabase");
-      throw new Error("Account creation failed. No user returned.");
+      console.error("[signUp] no user returned — data was:", JSON.stringify(data, null, 2));
+      console.error("[signUp] this usually means email confirmation is required and Supabase didn't create the user yet, or the request was blocked.");
+      throw new Error("Account creation failed. No user returned. Check your Supabase auth settings (Email confirmations, etc.).");
     }
 
-    console.log("signUp: user created successfully, ID:", data.user.id);
-    console.log("signUp: profile should be auto-created by DB trigger");
+    console.log("[signUp] user created successfully, ID:", data.user.id);
+    console.log("[signUp] user email:", data.user.email);
+    console.log("[signUp] user created_at:", data.user.created_at);
+    console.log("[signUp] user identities:", JSON.stringify(data.user.identities, null, 2));
+    console.log("[signUp] session present?", !!data.session);
+    console.log("[signUp] profile should be auto-created by DB trigger — make sure you ran SUPABASE_SETUP.sql in your Supabase SQL editor");
     return data;
   }
 
   async function signIn(email: string, password: string) {
+    console.log("[signIn] attempting login for:", email);
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) throw new Error(mapAuthError(error.message));
+    if (error) {
+      console.error("[signIn] Supabase error:", error);
+      throw new Error(mapAuthError(error.message));
+    }
+    console.log("[signIn] success — user:", data.user?.id, "| confirmed?", !!data.user?.email_confirmed_at);
+    console.log("[signIn] full response:", JSON.stringify({ user: { id: data.user?.id, email: data.user?.email, confirmed: data.user?.email_confirmed_at } }));
     return data;
   }
 
