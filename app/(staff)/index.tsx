@@ -5,8 +5,8 @@ import { colors, spacing } from "@/utils/theme";
 import { useState } from "react";
 import {
   ActivityIndicator,
-  Alert,
   FlatList,
+  Modal,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -31,6 +31,9 @@ export default function StaffDashboard() {
   const { profile, signOut } = useAuth();
   const { orders, loading, updateOrderStatus } = useOrders(null);
   const [filter, setFilter] = useState("pending");
+  const [advanceOrder, setAdvanceOrder] = useState<Order | null>(null);
+  const [statusMsg, setStatusMsg] = useState("");
+  const [showStatusMsg, setShowStatusMsg] = useState(false);
 
   const filtered = orders.filter((o) => o.status === filter);
   const counts = STATUS_FLOW.reduce(
@@ -38,29 +41,30 @@ export default function StaffDashboard() {
     {} as Record<string, number>,
   );
 
-  async function handleAdvance(order: Order) {
+  function handleAdvance(order: Order) {
     const next = STATUS_NEXT[order.status];
     if (!next) return;
-    Alert.alert("Update Status", `Mark as "${next}"?`, [
-      { text: "Cancel", style: "cancel" },
-      {
-        text: "Confirm",
-        onPress: async () => {
-          try {
-            await updateOrderStatus(order.id, next);
-          } catch (e: any) {
-            Alert.alert("Error", e.message || "Failed to update status");
-          }
-        },
-      },
-    ]);
+    setAdvanceOrder(order);
+  }
+
+  async function confirmAdvance() {
+    if (!advanceOrder) return;
+    const next = STATUS_NEXT[advanceOrder.status];
+    setAdvanceOrder(null);
+    try {
+      await updateOrderStatus(advanceOrder.id, next);
+    } catch (e: any) {
+      setStatusMsg(e.message || "Failed to update status");
+      setShowStatusMsg(true);
+    }
   }
 
   async function handleReceipt(order: Order) {
     try {
       await shareReceipt(order);
     } catch (e: any) {
-      Alert.alert("Error", e.message);
+      setStatusMsg(e.message);
+      setShowStatusMsg(true);
     }
   }
 
@@ -179,6 +183,51 @@ export default function StaffDashboard() {
           )}
         />
       )}
+
+      {/* Confirm advance modal */}
+      <Modal visible={!!advanceOrder} transparent animationType="fade">
+        <View style={styles.overlay}>
+          <View style={styles.modal}>
+            <Text style={styles.modalEyebrow}>Update Status</Text>
+            <Text style={styles.modalTitle}>
+              Mark as "{advanceOrder ? STATUS_NEXT[advanceOrder.status] : ""}"?
+            </Text>
+            <Text style={styles.modalDesc}>
+              Order #{advanceOrder ? String(advanceOrder.id).slice(0, 8).toUpperCase() : ""}
+            </Text>
+            <View style={styles.modalActions}>
+              <TouchableOpacity
+                style={styles.modalBtnSecondary}
+                onPress={() => setAdvanceOrder(null)}
+              >
+                <Text style={styles.modalBtnSecondaryText}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.modalBtnPrimary}
+                onPress={confirmAdvance}
+              >
+                <Text style={styles.modalBtnPrimaryText}>Confirm</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
+
+      {/* Status message modal */}
+      <Modal visible={showStatusMsg} transparent animationType="fade">
+        <View style={styles.overlay}>
+          <View style={styles.modal}>
+            <Text style={styles.modalEyebrow}>Notice</Text>
+            <Text style={styles.modalDesc}>{statusMsg}</Text>
+            <TouchableOpacity
+              style={styles.modalBtnPrimary}
+              onPress={() => setShowStatusMsg(false)}
+            >
+              <Text style={styles.modalBtnPrimaryText}>OK</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -343,6 +392,71 @@ const styles = StyleSheet.create({
     color: colors.gold,
     fontSize: 10,
     letterSpacing: 2,
+    textTransform: "uppercase",
+  },
+
+  overlay: {
+    flex: 1,
+    backgroundColor: colors.overlay,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: spacing.lg,
+  },
+  modal: {
+    backgroundColor: colors.roast,
+    borderWidth: 1,
+    borderColor: "rgba(212,168,67,0.2)",
+    padding: spacing.xl,
+    width: "100%",
+    maxWidth: 360,
+  },
+  modalEyebrow: {
+    color: colors.gold,
+    fontSize: 9,
+    letterSpacing: 3,
+    textTransform: "uppercase",
+    marginBottom: spacing.sm,
+  },
+  modalTitle: {
+    color: colors.cream,
+    fontFamily: "serif",
+    fontSize: 22,
+    marginBottom: spacing.sm,
+  },
+  modalDesc: {
+    color: colors.textLight,
+    fontSize: 13,
+    lineHeight: 20,
+    marginBottom: spacing.lg,
+  },
+  modalActions: {
+    flexDirection: "row",
+    gap: spacing.sm,
+  },
+  modalBtnPrimary: {
+    flex: 1,
+    backgroundColor: colors.gold,
+    paddingVertical: 14,
+    alignItems: "center",
+  },
+  modalBtnPrimaryText: {
+    color: colors.espresso,
+    fontSize: 11,
+    letterSpacing: 3,
+    textTransform: "uppercase",
+    fontWeight: "700",
+  },
+  modalBtnSecondary: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: "rgba(212,168,67,0.3)",
+    paddingVertical: 14,
+    alignItems: "center",
+  },
+  modalBtnSecondaryText: {
+    color: colors.textLight,
+    fontSize: 11,
+    letterSpacing: 3,
     textTransform: "uppercase",
   },
 });
