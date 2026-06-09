@@ -56,22 +56,22 @@ export default function ChatScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={styles.container}
+      style={styles.container} className="container" data-testid="container"
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
-      <View style={styles.header}>
-        <View style={styles.avatar}>
-          <Text style={styles.avatarIcon}>☕</Text>
+      <View style={styles.header} className="header" data-testid="header">
+        <View style={styles.avatar} className="avatar" data-testid="avatar">
+          <Text style={styles.avatarIcon} className="avatarIcon" data-testid="avatarIcon">☕</Text>
         </View>
         <View>
-          <Text style={styles.headerTitle}>Barista AI</Text>
-          <Text style={styles.headerSub}>Your personal coffee guide</Text>
+          <Text style={styles.headerTitle} className="headerTitle" data-testid="headerTitle">Barista AI</Text>
+          <Text style={styles.headerSub} className="headerSub" data-testid="headerSub">Your personal coffee guide</Text>
         </View>
         <TouchableOpacity
           onPress={() => setKeyModal(true)}
-          style={styles.keyBtn}
+          style={styles.keyButton} className="keyButton" data-testid="keyButton"
         >
-          <Text style={styles.keyBtnText}>🔑</Text>
+          <Text style={styles.keyButtonText} className="keyButtonText" data-testid="keyButtonText">🔑</Text>
         </TouchableOpacity>
       </View>
 
@@ -79,15 +79,15 @@ export default function ChatScreen() {
         ref={listRef}
         data={messages}
         keyExtractor={(_, i) => String(i)}
-        contentContainerStyle={styles.messageList}
+        contentContainerStyle={styles.messageList} className="messageList" data-testid="messageList"
         renderItem={({ item }) => (
           <View
             style={[
-              styles.msgWrap,
-              item.role === "user" ? styles.msgWrapUser : styles.msgWrapBot,
+              styles.messageWrapper,
+              item.role === "user" ? styles.messageWrapperUser : styles.messageWrapperBot,
             ]}
           >
-            <Text style={styles.msgName}>
+            <Text style={styles.messageAuthor} className="messageAuthor" data-testid="messageAuthor">
               {item.role === "user" ? "You" : "Barista"}
             </Text>
             <View
@@ -111,8 +111,8 @@ export default function ChatScreen() {
         )}
         ListFooterComponent={
           typing ? (
-            <View style={[styles.msgWrap, styles.msgWrapBot]}>
-              <Text style={styles.msgName}>Barista</Text>
+            <View style={[styles.messageWrapper, styles.messageWrapperBot]} className="messageWrapper" data-testid="messageWrapper">
+              <Text style={styles.messageAuthor} className="messageAuthor" data-testid="messageAuthor">Barista</Text>
               <View
                 style={[
                   styles.bubble,
@@ -128,22 +128,22 @@ export default function ChatScreen() {
       />
 
       {showSugg && (
-        <View style={styles.suggestions}>
+        <View style={styles.suggestions} className="suggestions" data-testid="suggestions">
           {SUGGESTIONS.map((s) => (
             <TouchableOpacity
               key={s}
-              style={styles.pill}
+              style={styles.suggestionPill} className="suggestionPill" data-testid="suggestionPill"
               onPress={() => handleSend(s)}
             >
-              <Text style={styles.pillText}>{s}</Text>
+              <Text style={styles.suggestionPillText} className="suggestionPillText" data-testid="suggestionPillText">{s}</Text>
             </TouchableOpacity>
           ))}
         </View>
       )}
 
-      <View style={styles.inputRow}>
+      <View style={styles.inputRow} className="inputRow" data-testid="inputRow">
         <TextInput
-          style={styles.input}
+          style={styles.input} className="input" data-testid="input"
           value={input}
           onChangeText={setInput}
           placeholder="Ask about coffee…"
@@ -153,26 +153,26 @@ export default function ChatScreen() {
         />
         <TouchableOpacity
           style={[
-            styles.sendBtn,
+            styles.sendButton,
             (!input.trim() || typing) && { opacity: 0.4 },
           ]}
           onPress={() => handleSend()}
           disabled={!input.trim() || typing}
         >
-          <Text style={styles.sendBtnText}>➤</Text>
+          <Text style={styles.sendButtonText} className="sendButtonText" data-testid="sendButtonText">➤</Text>
         </TouchableOpacity>
       </View>
 
       <Modal visible={keyModal} transparent animationType="fade">
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalBox}>
-            <Text style={styles.modalEyebrow}>Gemini API Key</Text>
-            <Text style={styles.modalTitle}>Connect AI</Text>
-            <Text style={styles.modalDesc}>
+        <View style={styles.modalOverlay} className="modalOverlay" data-testid="modalOverlay">
+          <View style={styles.modalBox} className="modalBox" data-testid="modalBox">
+            <Text style={styles.modalEyebrow} className="modalEyebrow" data-testid="modalEyebrow">Gemini API Key</Text>
+            <Text style={styles.modalTitle} className="modalTitle" data-testid="modalTitle">Connect AI</Text>
+            <Text style={styles.modalDesc} className="modalDesc" data-testid="modalDesc">
               Get a free key at aistudio.google.com and paste it below.
             </Text>
             <TextInput
-              style={styles.keyInput}
+              style={styles.keyInput} className="keyInput" data-testid="keyInput"
               value={keyInput}
               onChangeText={setKeyInput}
               placeholder={apiKey ? "•••• (key saved)" : "Paste key…"}
@@ -180,14 +180,14 @@ export default function ChatScreen() {
               secureTextEntry
               autoCapitalize="none"
             />
-            <TouchableOpacity style={styles.modalBtn} onPress={handleSaveKey}>
-              <Text style={styles.modalBtnText}>Save Key</Text>
+            <TouchableOpacity style={styles.modalButton} className="modalButton" data-testid="modalButton" onPress={handleSaveKey}>
+              <Text style={styles.modalButtonText} className="modalButtonText" data-testid="modalButtonText">Save Key</Text>
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => setKeyModal(false)}
-              style={styles.cancelBtn}
+              style={styles.cancelButton} className="cancelButton" data-testid="cancelButton"
             >
-              <Text style={styles.cancelBtnTxt}>Cancel</Text>
+              <Text style={styles.cancelButtonText} className="cancelButtonText" data-testid="cancelButtonText">Cancel</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -224,13 +224,13 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
     textTransform: "uppercase",
   },
-  keyBtn: { marginLeft: "auto", padding: spacing.sm },
-  keyBtnText: { fontSize: 18 },
+  keyButton: { marginLeft: "auto", padding: spacing.sm },
+  keyButtonText: { fontSize: 18 },
   messageList: { padding: spacing.md, paddingBottom: spacing.lg, flexGrow: 1 },
-  msgWrap: { maxWidth: "82%", marginBottom: spacing.md },
-  msgWrapUser: { alignSelf: "flex-end", alignItems: "flex-end" },
-  msgWrapBot: { alignSelf: "flex-start", alignItems: "flex-start" },
-  msgName: {
+  messageWrapper: { maxWidth: "82%", marginBottom: spacing.md },
+  messageWrapperUser: { alignSelf: "flex-end", alignItems: "flex-end" },
+  messageWrapperBot: { alignSelf: "flex-start", alignItems: "flex-start" },
+  messageAuthor: {
     color: colors.textLight,
     fontSize: 8,
     letterSpacing: 2,
@@ -254,13 +254,13 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     padding: spacing.md,
   },
-  pill: {
+  suggestionPill: {
     borderWidth: 1,
     borderColor: "rgba(212,168,67,0.35)",
     paddingHorizontal: spacing.md,
     paddingVertical: 6,
   },
-  pillText: {
+  suggestionPillText: {
     color: colors.gold,
     fontSize: 9,
     letterSpacing: 2,
@@ -284,14 +284,14 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontFamily: "serif",
   },
-  sendBtn: {
+  sendButton: {
     backgroundColor: colors.gold,
     width: 44,
     height: 44,
     alignItems: "center",
     justifyContent: "center",
   },
-  sendBtnText: { color: colors.espresso, fontSize: 16 },
+  sendButtonText: { color: colors.espresso, fontSize: 16 },
   modalOverlay: {
     flex: 1,
     backgroundColor: colors.overlay,
@@ -334,18 +334,18 @@ const styles = StyleSheet.create({
     fontSize: 14,
     marginBottom: spacing.md,
   },
-  modalBtn: {
+  modalButton: {
     backgroundColor: colors.gold,
     paddingVertical: 14,
     alignItems: "center",
   },
-  modalBtnText: {
+  modalButtonText: {
     color: colors.espresso,
     fontSize: 11,
     letterSpacing: 3,
     textTransform: "uppercase",
     fontWeight: "700",
   },
-  cancelBtn: { marginTop: spacing.md, alignItems: "center" },
-  cancelBtnTxt: { color: colors.textLight },
+  cancelButton: { marginTop: spacing.md, alignItems: "center" },
+  cancelButtonText: { color: colors.textLight },
 });

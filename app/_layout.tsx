@@ -29,7 +29,7 @@ function RootGate() {
 
   if (loading) {
     return (
-      <View style={styles.loadingContainer}>
+      <View style={styles.loadingContainer} className="loadingContainer">
         <ActivityIndicator color={colors.gold} size="large" />
       </View>
     );

@@ -28,7 +28,7 @@ export default function EmojiList({ onSelect, onCloseModal }: Props) {
       horizontal
       showsHorizontalScrollIndicator={Platform.OS === "web"}
       data={emoji}
-      contentContainerStyle={styles.listContainer}
+      contentContainerStyle={styles.listContainer} className="listContainer" data-testid="listContainer"
       renderItem={({ item, index }) => (
         <Pressable
           onPress={() => {
@@ -36,7 +36,7 @@ export default function EmojiList({ onSelect, onCloseModal }: Props) {
             onCloseModal();
           }}
         >
-          <Image source={item} key={index} style={styles.image} />
+          <Image source={item} key={index} style={styles.image} className="image" data-testid="image" />
         </Pressable>
       )}
     />

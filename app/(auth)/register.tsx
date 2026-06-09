@@ -51,36 +51,36 @@ export default function RegisterScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={styles.container}
+      style={styles.container} className="container" data-testid="container"
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
-        contentContainerStyle={styles.scroll}
+        contentContainerStyle={styles.scroll} className="scroll" data-testid="scroll"
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.logoWrap}>
-          <Text style={styles.logoMain}>
-            Brew<Text style={styles.logoAccent}>Haus</Text>
+        <View style={styles.logoWrap} className="logoWrap" data-testid="logoWrap">
+          <Text style={styles.logoMain} className="logoMain" data-testid="logoMain">
+            Brew<Text style={styles.logoAccent} className="logoAccent" data-testid="logoAccent">Haus</Text>
           </Text>
-          <View style={styles.goldLine} />
+          <View style={styles.goldLine} className="goldLine" data-testid="goldLine" />
         </View>
 
-        <View style={styles.card}>
-          <Text style={styles.eyebrow}>New Account</Text>
-          <Text style={styles.title}>Register</Text>
+        <View style={styles.card} className="card" data-testid="card">
+          <Text style={styles.eyebrow} className="eyebrow" data-testid="eyebrow">New Account</Text>
+          <Text style={styles.title} className="title" data-testid="title">Register</Text>
 
-          <Text style={styles.label}>Full Name</Text>
+          <Text style={styles.label} className="label" data-testid="label">Full Name</Text>
           <TextInput
-            style={styles.input}
+            style={styles.input} className="input" data-testid="input"
             value={fullName}
             onChangeText={setFullName}
             placeholder="Juan dela Cruz"
             placeholderTextColor={colors.textLight}
           />
 
-          <Text style={styles.label}>Email</Text>
+          <Text style={styles.label} className="label" data-testid="label">Email</Text>
           <TextInput
-            style={styles.input}
+            style={styles.input} className="input" data-testid="input"
             value={email}
             onChangeText={setEmail}
             placeholder="you@email.com"
@@ -89,9 +89,9 @@ export default function RegisterScreen() {
             keyboardType="email-address"
           />
 
-          <Text style={styles.label}>Password</Text>
+          <Text style={styles.label} className="label" data-testid="label">Password</Text>
           <TextInput
-            style={styles.input}
+            style={styles.input} className="input" data-testid="input"
             value={password}
             onChangeText={setPassword}
             placeholder="Min. 6 characters"
@@ -99,18 +99,18 @@ export default function RegisterScreen() {
             secureTextEntry
           />
 
-          <Text style={styles.label}>Register As</Text>
-          <View style={styles.roleRow}>
+          <Text style={styles.label} className="label" data-testid="label">Register As</Text>
+          <View style={styles.roleRow} className="roleRow" data-testid="roleRow">
             {["customer", "staff"].map((r) => (
               <TouchableOpacity
                 key={r}
-                style={[styles.roleBtn, role === r && styles.roleBtnActive]}
+                style={[styles.roleButton, role === r && styles.roleButtonActive]} className="roleButton" data-testid="roleButton"
                 onPress={() => setRole(r)}
               >
                 <Text
                   style={[
-                    styles.roleBtnText,
-                    role === r && styles.roleBtnTextActive,
+                    styles.roleButtonText,
+                    role === r && styles.roleButtonTextActive,
                   ]}
                 >
                   {r === "customer" ? "☕ Customer" : "👨‍🍳 Staff"}
@@ -120,26 +120,26 @@ export default function RegisterScreen() {
           </View>
 
           {error && (
-            <View style={styles.errorBanner}>
-              <Text style={styles.errorText}>{error}</Text>
+            <View style={styles.errorBanner} className="errorBanner" data-testid="errorBanner">
+              <Text style={styles.errorText} className="errorText" data-testid="errorText">{error}</Text>
             </View>
           )}
 
           <TouchableOpacity
-            style={[styles.btn, loading && { opacity: 0.6 }]}
+            style={[styles.button, loading && { opacity: 0.6 }]} className="button" data-testid="button"
             onPress={handleRegister}
             disabled={loading}
             activeOpacity={0.85}
           >
-            <Text style={styles.btnText}>
+            <Text style={styles.buttonText} className="buttonText" data-testid="buttonText">
               {loading ? "Creating Account…" : "Create Account"}
             </Text>
           </TouchableOpacity>
 
-          <Link href={"/(auth)/login" as any} style={styles.link}>
-            <Text style={styles.linkText}>
+          <Link href={"/(auth)/login" as any} style={styles.link} className="link" data-testid="link">
+            <Text style={styles.linkText} className="linkText" data-testid="linkText">
               Already have an account?{" "}
-              <Text style={styles.linkAccent}>Sign In</Text>
+              <Text style={styles.linkAccent} className="linkAccent" data-testid="linkAccent">Sign In</Text>
             </Text>
           </Link>
         </View>
@@ -208,16 +208,16 @@ const styles = StyleSheet.create({
     marginBottom: spacing.lg,
   },
   roleRow: { flexDirection: "row", gap: spacing.sm, marginBottom: spacing.lg },
-  roleBtn: {
+  roleButton: {
     flex: 1,
     borderWidth: 1,
     borderColor: "rgba(212,168,67,0.3)",
     padding: spacing.md,
     alignItems: "center",
   },
-  roleBtnActive: { backgroundColor: colors.gold, borderColor: colors.gold },
-  roleBtnText: { color: colors.textLight, fontSize: 13 },
-  roleBtnTextActive: { color: colors.espresso, fontWeight: "700" },
+  roleButtonActive: { backgroundColor: colors.gold, borderColor: colors.gold },
+  roleButtonText: { color: colors.textLight, fontSize: 13 },
+  roleButtonTextActive: { color: colors.espresso, fontWeight: "700" },
   errorBanner: {
     backgroundColor: "rgba(192,69,58,0.15)",
     borderWidth: 1,
@@ -230,13 +230,13 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 18,
   },
-  btn: {
+  button: {
     backgroundColor: colors.gold,
     paddingVertical: 16,
     alignItems: "center",
     marginTop: spacing.sm,
   },
-  btnText: {
+  buttonText: {
     color: colors.espresso,
     fontSize: 11,
     letterSpacing: 3,

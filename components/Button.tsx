@@ -17,16 +17,16 @@ export default function Button({ label, theme, onPress }: Props) {
         ]}
       >
         <Pressable
-          style={[styles.button, { backgroundColor: "#fff" }]}
+          style={[styles.button, { backgroundColor: "#fff" }]} className="button" data-testid="button"
           onPress={onPress}
         >
           <FontAwesome
             name="picture-o"
             size={18}
             color="#25292e"
-            style={styles.buttonIcon}
+            style={styles.buttonIcon} className="buttonIcon" data-testid="buttonIcon"
           />
-          <Text style={[styles.buttonLabel, { color: "#25292e" }]}>
+          <Text style={[styles.buttonLabel, { color: "#25292e" }]} className="buttonLabel" data-testid="buttonLabel">
             {label}
           </Text>
         </Pressable>
@@ -35,9 +35,9 @@ export default function Button({ label, theme, onPress }: Props) {
   }
 
   return (
-    <View style={styles.buttonContainer}>
-      <Pressable style={styles.button} onPress={onPress}>
-        <Text style={styles.buttonLabel}>{label}</Text>
+    <View style={styles.buttonContainer} className="buttonContainer" data-testid="buttonContainer">
+      <Pressable style={styles.button} className="button" data-testid="button" onPress={onPress}>
+        <Text style={styles.buttonLabel} className="buttonLabel" data-testid="buttonLabel">{label}</Text>
       </Pressable>
     </View>
   );

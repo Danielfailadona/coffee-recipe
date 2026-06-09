@@ -31,7 +31,7 @@ export default function CustomerTabLayout() {
           marginTop: 2,
         },
         tabBarIcon: ({ color }) => (
-          <Text style={[styles.tabIcon, { color }]}>{ICONS[route.name] || "?"}</Text>
+          <Text style={[styles.tabIcon, { color }]} className="tabIcon">{ICONS[route.name] || "?"}</Text>
         ),
       })}
     >

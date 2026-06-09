@@ -18,46 +18,46 @@ export default function RecipeCard({
 }: RecipeCardProps) {
   return (
     <TouchableOpacity
-      style={styles.card}
+      style={styles.card} className="card" data-testid="card"
       onPress={onPress}
       activeOpacity={0.85}
     >
       {/* Gold top line accent */}
-      <View style={styles.topAccent} />
+      <View style={styles.topAccent} className="topAccent" data-testid="topAccent" />
 
       {/* Actions */}
-      <View style={styles.actions}>
+      <View style={styles.actions} className="actions" data-testid="actions">
         <TouchableOpacity
           onPress={onEdit}
-          style={styles.actionBtn}
+          style={styles.actionButton} className="actionButton" data-testid="actionButton"
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         >
-          <Text style={styles.editIcon}>✎</Text>
+          <Text style={styles.editIcon} className="editIcon" data-testid="editIcon">✎</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={onDelete}
-          style={styles.actionBtn}
+          style={styles.actionButton} className="actionButton" data-testid="actionButton"
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         >
-          <Text style={styles.deleteIcon}>✕</Text>
+          <Text style={styles.deleteIcon} className="deleteIcon" data-testid="deleteIcon">✕</Text>
         </TouchableOpacity>
       </View>
 
-      <Text style={styles.tag}>{recipe.category}</Text>
-      <Text style={styles.title}>{recipe.name}</Text>
-      <Text style={styles.desc} numberOfLines={2}>
+      <Text style={styles.tag} className="tag" data-testid="tag">{recipe.category}</Text>
+      <Text style={styles.title} className="title" data-testid="title">{recipe.name}</Text>
+      <Text style={styles.desc} className="desc" data-testid="desc" numberOfLines={2}>
         {recipe.description}
       </Text>
 
-      <View style={styles.meta}>
+      <View style={styles.meta} className="meta" data-testid="meta">
         {[
           ["Brew Time", recipe.time],
           ["Serves", recipe.serves],
           ["Level", recipe.difficulty],
         ].map(([label, val]) => (
           <View key={label}>
-            <Text style={styles.metaLabel}>{label}</Text>
-            <Text style={styles.metaValue}>{val}</Text>
+            <Text style={styles.metaLabel} className="metaLabel" data-testid="metaLabel">{label}</Text>
+            <Text style={styles.metaValue} className="metaValue" data-testid="metaValue">{val}</Text>
           </View>
         ))}
       </View>
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: spacing.sm,
   },
-  actionBtn: {
+  actionButton: {
     width: 28,
     height: 28,
     alignItems: "center",

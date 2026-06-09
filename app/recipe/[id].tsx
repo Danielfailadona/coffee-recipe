@@ -20,8 +20,8 @@ export default function RecipeDetailScreen() {
 
   if (!recipe) {
     return (
-      <View style={styles.container}>
-        <Text style={styles.notFound}>Recipe not found</Text>
+      <View style={styles.container} className="container" data-testid="container">
+        <Text style={styles.notFound} className="notFound" data-testid="notFound">Recipe not found</Text>
       </View>
     );
   }
@@ -49,13 +49,13 @@ export default function RecipeDetailScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <View style={styles.container} className="container" data-testid="container">
       {/* Nav bar */}
-      <View style={styles.navBar}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.navBtn}>
-          <Text style={styles.navBtnText}>← Back</Text>
+      <View style={styles.navBar} className="navBar" data-testid="navBar">
+        <TouchableOpacity onPress={() => router.back()} style={styles.navigationButton} className="navigationButton" data-testid="navigationButton">
+          <Text style={styles.navigationButtonText} className="navigationButtonText" data-testid="navigationButtonText">← Back</Text>
         </TouchableOpacity>
-        <View style={styles.navActions}>
+        <View style={styles.navActions} className="navActions" data-testid="navActions">
           <TouchableOpacity
             onPress={() =>
               router.push({
@@ -63,31 +63,31 @@ export default function RecipeDetailScreen() {
                 params: { id: recipe.id },
               })
             }
-            style={styles.navBtn}
+            style={styles.navigationButton} className="navigationButton" data-testid="navigationButton"
           >
-            <Text style={styles.navBtnText}>✎ Edit</Text>
+            <Text style={styles.navigationButtonText} className="navigationButtonText" data-testid="navigationButtonText">✎ Edit</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={confirmDelete} style={styles.navBtn}>
-            <Text style={[styles.navBtnText, { color: colors.danger }]}>✕</Text>
+          <TouchableOpacity onPress={confirmDelete} style={styles.navigationButton} className="navigationButton" data-testid="navigationButton">
+            <Text style={[styles.navigationButtonText, { color: colors.danger }]} className="navigationButtonText" data-testid="navigationButtonText">✕</Text>
           </TouchableOpacity>
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.tag}>{recipe.category}</Text>
-        <Text style={styles.title}>{recipe.name}</Text>
-        <Text style={styles.desc}>{recipe.description}</Text>
+      <ScrollView contentContainerStyle={styles.content} className="content" data-testid="content">
+        <Text style={styles.tag} className="tag" data-testid="tag">{recipe.category}</Text>
+        <Text style={styles.title} className="title" data-testid="title">{recipe.name}</Text>
+        <Text style={styles.desc} className="desc" data-testid="desc">{recipe.description}</Text>
 
         {/* Meta row */}
-        <View style={styles.metaRow}>
+        <View style={styles.metaRow} className="metaRow" data-testid="metaRow">
           {[
             ["Brew Time", recipe.time],
             ["Serves", recipe.serves],
             ["Level", recipe.difficulty],
           ].map(([label, val]) => (
-            <View key={label} style={styles.metaItem}>
-              <Text style={styles.metaLabel}>{label}</Text>
-              <Text style={styles.metaValue}>{val}</Text>
+            <View key={label} style={styles.metaItem} className="metaItem" data-testid="metaItem">
+              <Text style={styles.metaLabel} className="metaLabel" data-testid="metaLabel">{label}</Text>
+              <Text style={styles.metaValue} className="metaValue" data-testid="metaValue">{val}</Text>
             </View>
           ))}
         </View>
@@ -96,12 +96,12 @@ export default function RecipeDetailScreen() {
 
         {/* Ingredients */}
         {recipe.ingredients?.length > 0 && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Ingredients</Text>
+          <View style={styles.section} className="section" data-testid="section">
+            <Text style={styles.sectionTitle} className="sectionTitle" data-testid="sectionTitle">Ingredients</Text>
             {recipe.ingredients.map((ing, i) => (
-              <View key={i} style={styles.ingRow}>
-                <Text style={styles.ingDash}>—</Text>
-                <Text style={styles.ingText}>{ing}</Text>
+              <View key={i} style={styles.ingredientRow} className="ingredientRow" data-testid="ingredientRow">
+                <Text style={styles.ingredientDash} className="ingredientDash" data-testid="ingredientDash">—</Text>
+                <Text style={styles.ingredientText} className="ingredientText" data-testid="ingredientText">{ing}</Text>
               </View>
             ))}
           </View>
@@ -111,14 +111,14 @@ export default function RecipeDetailScreen() {
 
         {/* Steps */}
         {recipe.steps?.length > 0 && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Method</Text>
+          <View style={styles.section} className="section" data-testid="section">
+            <Text style={styles.sectionTitle} className="sectionTitle" data-testid="sectionTitle">Method</Text>
             {recipe.steps.map((step, i) => (
-              <View key={i} style={styles.stepRow}>
-                <Text style={styles.stepNum}>
+              <View key={i} style={styles.stepRow} className="stepRow" data-testid="stepRow">
+                <Text style={styles.stepNum} className="stepNum" data-testid="stepNum">
                   {String(i + 1).padStart(2, "0")}
                 </Text>
-                <Text style={styles.stepText}>{step}</Text>
+                <Text style={styles.stepText} className="stepText" data-testid="stepText">{step}</Text>
               </View>
             ))}
           </View>
@@ -126,7 +126,7 @@ export default function RecipeDetailScreen() {
 
         {/* Edit button */}
         <TouchableOpacity
-          style={styles.editBtn}
+          style={styles.editButton} className="editButton" data-testid="editButton"
           activeOpacity={0.8}
           onPress={() =>
             router.push({
@@ -135,7 +135,7 @@ export default function RecipeDetailScreen() {
             })
           }
         >
-          <Text style={styles.editBtnText}>✎ Edit This Recipe</Text>
+          <Text style={styles.editButtonText} className="editButtonText" data-testid="editButtonText">✎ Edit This Recipe</Text>
         </TouchableOpacity>
       </ScrollView>
     </View>
@@ -162,8 +162,8 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.divider,
   },
   navActions: { flexDirection: "row", gap: spacing.lg },
-  navBtn: { paddingVertical: 4, paddingHorizontal: 4 },
-  navBtnText: { color: colors.gold, fontSize: 13, letterSpacing: 1 },
+  navigationButton: { paddingVertical: 4, paddingHorizontal: 4 },
+  navigationButtonText: { color: colors.gold, fontSize: 13, letterSpacing: 1 },
 
   content: { padding: spacing.lg, paddingBottom: 60 },
 
@@ -224,15 +224,15 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
 
-  ingRow: {
+  ingredientRow: {
     flexDirection: "row",
     gap: spacing.sm,
     paddingVertical: 8,
     borderBottomWidth: 1,
     borderBottomColor: "rgba(212,168,67,0.08)",
   },
-  ingDash: { color: colors.gold, fontSize: 12 },
-  ingText: {
+  ingredientDash: { color: colors.gold, fontSize: 12 },
+  ingredientText: {
     color: colors.cream,
     fontSize: 15,
     flex: 1,
@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
 
-  editBtn: {
+  editButton: {
     marginTop: spacing.xl,
     paddingVertical: 16,
     paddingHorizontal: spacing.lg,
@@ -265,7 +265,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: "center",
   },
-  editBtnText: {
+  editButtonText: {
     color: colors.espresso,
     fontSize: 14,
     fontWeight: "600",

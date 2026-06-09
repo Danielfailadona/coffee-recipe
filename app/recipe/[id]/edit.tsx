@@ -23,8 +23,8 @@ export default function EditRecipeScreen() {
 
   if (!recipe) {
     return (
-      <View style={styles.container}>
-        <Text style={styles.notFound}>Recipe not found</Text>
+      <View style={styles.container} className="container" data-testid="container">
+        <Text style={styles.notFound} className="notFound" data-testid="notFound">Recipe not found</Text>
       </View>
     );
   }
@@ -76,37 +76,37 @@ export default function EditRecipeScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={styles.container}
+      style={styles.container} className="container" data-testid="container"
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       {/* Nav bar */}
-      <View style={styles.navBar}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.navBtn}>
-          <Text style={styles.navBtnText}>← Cancel</Text>
+      <View style={styles.navBar} className="navBar" data-testid="navBar">
+        <TouchableOpacity onPress={() => router.back()} style={styles.navigationButton} className="navigationButton" data-testid="navigationButton">
+          <Text style={styles.navigationButtonText} className="navigationButtonText" data-testid="navigationButtonText">← Cancel</Text>
         </TouchableOpacity>
-        <Text style={styles.navTitle}>Edit Recipe</Text>
+        <Text style={styles.navTitle} className="navTitle" data-testid="navTitle">Edit Recipe</Text>
         <TouchableOpacity
           onPress={handleSave}
-          style={styles.navBtn}
+          style={styles.navigationButton} className="navigationButton" data-testid="navigationButton"
           disabled={saving}
         >
-          <Text style={[styles.navBtnText, { color: colors.gold }]}>
+          <Text style={[styles.navigationButtonText, { color: colors.gold }]} className="navigationButtonText" data-testid="navigationButtonText">
             {saving ? "Saving…" : "Save"}
           </Text>
         </TouchableOpacity>
       </View>
 
       <ScrollView
-        contentContainerStyle={styles.content}
+        contentContainerStyle={styles.content} className="content" data-testid="content"
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles.eyebrow}>Edit Creation</Text>
+        <Text style={styles.eyebrow} className="eyebrow" data-testid="eyebrow">Edit Creation</Text>
 
         {/* Name */}
-        <View style={styles.field}>
-          <Text style={styles.label}>Recipe Name</Text>
+        <View style={styles.field} className="field" data-testid="field">
+          <Text style={styles.label} className="label" data-testid="label">Recipe Name</Text>
           <TextInput
-            style={styles.input}
+            style={styles.input} className="input" data-testid="input"
             value={name}
             onChangeText={setName}
             placeholder="e.g. Rose Cardamom Latte"
@@ -115,17 +115,17 @@ export default function EditRecipeScreen() {
         </View>
 
         {/* Category */}
-        <View style={styles.field}>
-          <Text style={styles.label}>Category</Text>
+        <View style={styles.field} className="field" data-testid="field">
+          <Text style={styles.label} className="label" data-testid="label">Category</Text>
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
-            style={styles.pillScroll}
+            style={styles.pillScroll} className="pillScroll" data-testid="pillScroll"
           >
             {CATEGORIES.map((cat) => (
               <TouchableOpacity
                 key={cat}
-                style={[styles.pill, category === cat && styles.pillActive]}
+                style={[styles.pill, category === cat && styles.pillActive]} className="pill" data-testid="pill"
                 onPress={() => setCategory(cat)}
               >
                 <Text
@@ -142,10 +142,10 @@ export default function EditRecipeScreen() {
         </View>
 
         {/* Description */}
-        <View style={styles.field}>
-          <Text style={styles.label}>Description</Text>
+        <View style={styles.field} className="field" data-testid="field">
+          <Text style={styles.label} className="label" data-testid="label">Description</Text>
           <TextInput
-            style={[styles.input, styles.textArea]}
+            style={[styles.input, styles.textArea]} className="input" data-testid="input"
             value={description}
             onChangeText={setDescription}
             placeholder="A brief, poetic description…"
@@ -156,22 +156,22 @@ export default function EditRecipeScreen() {
         </View>
 
         {/* Time + Serves */}
-        <View style={styles.row}>
-          <View style={[styles.field, { flex: 1 }]}>
-            <Text style={styles.label}>Brew Time</Text>
+        <View style={styles.row} className="row" data-testid="row">
+          <View style={[styles.field, { flex: 1 }]} className="field" data-testid="field">
+            <Text style={styles.label} className="label" data-testid="label">Brew Time</Text>
             <TextInput
-              style={styles.input}
+              style={styles.input} className="input" data-testid="input"
               value={time}
               onChangeText={setTime}
               placeholder="e.g. 4 min"
               placeholderTextColor={colors.textLight}
             />
           </View>
-          <View style={styles.spacer} />
-          <View style={[styles.field, { flex: 1 }]}>
-            <Text style={styles.label}>Serves</Text>
+          <View style={styles.spacer} className="spacer" data-testid="spacer" />
+          <View style={[styles.field, { flex: 1 }]} className="field" data-testid="field">
+            <Text style={styles.label} className="label" data-testid="label">Serves</Text>
             <TextInput
-              style={styles.input}
+              style={styles.input} className="input" data-testid="input"
               value={serves}
               onChangeText={setServes}
               placeholder="e.g. 1 cup"
@@ -181,17 +181,17 @@ export default function EditRecipeScreen() {
         </View>
 
         {/* Difficulty */}
-        <View style={styles.field}>
-          <Text style={styles.label}>Difficulty</Text>
+        <View style={styles.field} className="field" data-testid="field">
+          <Text style={styles.label} className="label" data-testid="label">Difficulty</Text>
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
-            style={styles.pillScroll}
+            style={styles.pillScroll} className="pillScroll" data-testid="pillScroll"
           >
             {DIFFICULTIES.map((d) => (
               <TouchableOpacity
                 key={d}
-                style={[styles.pill, difficulty === d && styles.pillActive]}
+                style={[styles.pill, difficulty === d && styles.pillActive]} className="pill" data-testid="pill"
                 onPress={() => setDifficulty(d)}
               >
                 <Text
@@ -208,10 +208,10 @@ export default function EditRecipeScreen() {
         </View>
 
         {/* Ingredients */}
-        <View style={styles.field}>
-          <Text style={styles.label}>Ingredients (one per line)</Text>
+        <View style={styles.field} className="field" data-testid="field">
+          <Text style={styles.label} className="label" data-testid="label">Ingredients (one per line)</Text>
           <TextInput
-            style={[styles.input, styles.textArea, { minHeight: 100 }]}
+            style={[styles.input, styles.textArea, { minHeight: 100 }]} className="input" data-testid="input"
             value={ingredients}
             onChangeText={setIngredients}
             placeholder={"18g espresso\n120ml oat milk\n2 tsp rose syrup"}
@@ -221,10 +221,10 @@ export default function EditRecipeScreen() {
         </View>
 
         {/* Steps */}
-        <View style={styles.field}>
-          <Text style={styles.label}>Steps (one per line)</Text>
+        <View style={styles.field} className="field" data-testid="field">
+          <Text style={styles.label} className="label" data-testid="label">Steps (one per line)</Text>
           <TextInput
-            style={[styles.input, styles.textArea, { minHeight: 120 }]}
+            style={[styles.input, styles.textArea, { minHeight: 120 }]} className="input" data-testid="input"
             value={steps}
             onChangeText={setSteps}
             placeholder={
@@ -237,12 +237,12 @@ export default function EditRecipeScreen() {
 
         {/* Save button */}
         <TouchableOpacity
-          style={styles.saveBtn}
+          style={styles.saveButton} className="saveButton" data-testid="saveButton"
           onPress={handleSave}
           disabled={saving}
           activeOpacity={0.85}
         >
-          <Text style={styles.saveBtnText}>
+          <Text style={styles.saveButtonText} className="saveButtonText" data-testid="saveButtonText">
             {saving ? "Saving…" : "Update Recipe"}
           </Text>
         </TouchableOpacity>
@@ -271,8 +271,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.divider,
   },
-  navBtn: { paddingVertical: 4, minWidth: 64 },
-  navBtnText: { color: colors.textLight, fontSize: 13 },
+  navigationButton: { paddingVertical: 4, minWidth: 64 },
+  navigationButtonText: { color: colors.textLight, fontSize: 13 },
   navTitle: {
     color: colors.cream,
     fontFamily: "serif",
@@ -326,14 +326,14 @@ const styles = StyleSheet.create({
   pillText: { color: colors.textLight, fontSize: 12 },
   pillTextActive: { color: colors.espresso, fontWeight: "600" },
 
-  saveBtn: {
+  saveButton: {
     backgroundColor: colors.gold,
     paddingVertical: 16,
     borderRadius: 8,
     alignItems: "center",
     marginTop: spacing.xl,
   },
-  saveBtnText: {
+  saveButtonText: {
     color: colors.espresso,
     fontSize: 14,
     fontWeight: "600",

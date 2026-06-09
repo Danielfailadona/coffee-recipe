@@ -60,28 +60,28 @@ export default function LoginScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={styles.container}
+      style={styles.container} className="container" data-testid="container"
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
-        contentContainerStyle={styles.scroll}
+        contentContainerStyle={styles.scroll} className="scroll" data-testid="scroll"
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.logoWrap}>
-          <Text style={styles.logoMain}>
-            Brew<Text style={styles.logoAccent}>Haus</Text>
+        <View style={styles.logoWrap} className="logoWrap" data-testid="logoWrap">
+          <Text style={styles.logoMain} className="logoMain" data-testid="logoMain">
+            Brew<Text style={styles.logoAccent} className="logoAccent" data-testid="logoAccent">Haus</Text>
           </Text>
-          <Text style={styles.logoSub}>Artisan Coffee Experience</Text>
-          <View style={styles.goldLine} />
+          <Text style={styles.logoSub} className="logoSub" data-testid="logoSub">Artisan Coffee Experience</Text>
+          <View style={styles.goldLine} className="goldLine" data-testid="goldLine" />
         </View>
 
-        <View style={styles.card}>
-          <Text style={styles.eyebrow}>Welcome Back</Text>
-          <Text style={styles.title}>Sign In</Text>
+        <View style={styles.card} className="card" data-testid="card">
+          <Text style={styles.eyebrow} className="eyebrow" data-testid="eyebrow">Welcome Back</Text>
+          <Text style={styles.title} className="title" data-testid="title">Sign In</Text>
 
-          <Text style={styles.label}>Email</Text>
+          <Text style={styles.label} className="label" data-testid="label">Email</Text>
           <TextInput
-            style={styles.input}
+            style={styles.input} className="input" data-testid="input"
             value={email}
             onChangeText={setEmail}
             placeholder="you@email.com"
@@ -90,9 +90,9 @@ export default function LoginScreen() {
             keyboardType="email-address"
           />
 
-          <Text style={styles.label}>Password</Text>
+          <Text style={styles.label} className="label" data-testid="label">Password</Text>
           <TextInput
-            style={styles.input}
+            style={styles.input} className="input" data-testid="input"
             value={password}
             onChangeText={setPassword}
             placeholder="••••••••"
@@ -101,18 +101,18 @@ export default function LoginScreen() {
           />
 
           <TouchableOpacity
-            style={styles.btn}
+            style={styles.button} className="button" data-testid="button"
             onPress={handleLogin}
             disabled={loading}
             activeOpacity={0.85}
           >
-            <Text style={styles.btnText}>
+            <Text style={styles.buttonText} className="buttonText" data-testid="buttonText">
               {loading ? "Signing in…" : "Sign In"}
             </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.testBtn}
+            style={styles.testButton} className="testButton" data-testid="testButton"
             onPress={handleTestConnection}
             disabled={testing}
             activeOpacity={0.85}
@@ -120,14 +120,14 @@ export default function LoginScreen() {
             {testing ? (
               <ActivityIndicator color={colors.gold} size="small" />
             ) : (
-              <Text style={styles.testBtnText}>Test Supabase Connection</Text>
+              <Text style={styles.testButtonText} className="testButtonText" data-testid="testButtonText">Test Supabase Connection</Text>
             )}
           </TouchableOpacity>
 
-          <Link href={"/(auth)/register" as any} style={styles.link}>
-            <Text style={styles.linkText}>
+          <Link href={"/(auth)/register" as any} style={styles.link} className="link" data-testid="link">
+            <Text style={styles.linkText} className="linkText" data-testid="linkText">
               Don't have an account?{" "}
-              <Text style={styles.linkAccent}>Register</Text>
+              <Text style={styles.linkAccent} className="linkAccent" data-testid="linkAccent">Register</Text>
             </Text>
           </Link>
         </View>
@@ -202,13 +202,13 @@ const styles = StyleSheet.create({
     fontFamily: "serif",
     marginBottom: spacing.lg,
   },
-  btn: {
+  button: {
     backgroundColor: colors.gold,
     paddingVertical: 16,
     alignItems: "center",
     marginTop: spacing.sm,
   },
-  btnText: {
+  buttonText: {
     color: colors.espresso,
     fontSize: 11,
     letterSpacing: 3,
@@ -218,14 +218,14 @@ const styles = StyleSheet.create({
   link: { alignItems: "center", marginTop: spacing.lg },
   linkText: { color: colors.textLight, fontSize: 13 },
   linkAccent: { color: colors.gold },
-  testBtn: {
+  testButton: {
     borderWidth: 1,
     borderColor: "rgba(212,168,67,0.3)",
     paddingVertical: 10,
     alignItems: "center",
     marginTop: spacing.md,
   },
-  testBtnText: {
+  testButtonText: {
     color: colors.textLight,
     fontSize: 9,
     letterSpacing: 2,

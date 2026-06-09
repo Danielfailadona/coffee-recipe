@@ -69,34 +69,34 @@ export default function StaffDashboard() {
   }
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
+    <View style={styles.container} className="container" data-testid="container">
+      <View style={styles.header} className="header" data-testid="header">
         <View>
-          <Text style={styles.eyebrow}>Staff Panel</Text>
-          <Text style={styles.name}>
+          <Text style={styles.eyebrow} className="eyebrow" data-testid="eyebrow">Staff Panel</Text>
+          <Text style={styles.name} className="name" data-testid="name">
             Good day, {profile?.full_name?.split(" ")[0]}
           </Text>
         </View>
-        <TouchableOpacity onPress={signOut} style={styles.signOutBtn}>
-          <Text style={styles.signOutText}>Sign Out</Text>
+        <TouchableOpacity onPress={signOut} style={styles.signOutButton} className="signOutButton" data-testid="signOutButton">
+          <Text style={styles.signOutButtonText} className="signOutButtonText" data-testid="signOutButtonText">Sign Out</Text>
         </TouchableOpacity>
       </View>
 
-      <View style={styles.tabRow}>
+      <View style={styles.statusTabsRow} className="statusTabsRow" data-testid="statusTabsRow">
         {STATUS_FLOW.map((s) => (
           <TouchableOpacity
             key={s}
-            style={[styles.tab, filter === s && styles.tabActive]}
+            style={[styles.statusTab, filter === s && styles.statusTabActive]} className="statusTab" data-testid="statusTab"
             onPress={() => setFilter(s)}
           >
             <Text
-              style={[styles.tabText, filter === s && styles.tabTextActive]}
+              style={[styles.statusTabText, filter === s && styles.statusTabTextActive]} className="statusTabText" data-testid="statusTabText"
             >
               {s}
             </Text>
             {counts[s] > 0 && (
-              <View style={styles.tabBadge}>
-                <Text style={styles.tabBadgeText}>{counts[s]}</Text>
+              <View style={styles.statusTabBadge} className="statusTabBadge" data-testid="statusTabBadge">
+                <Text style={styles.statusTabBadgeText} className="statusTabBadgeText" data-testid="statusTabBadgeText">{counts[s]}</Text>
               </View>
             )}
           </TouchableOpacity>
@@ -104,21 +104,21 @@ export default function StaffDashboard() {
       </View>
 
       {loading ? (
-        <ActivityIndicator color={colors.gold} style={styles.loader} />
+        <ActivityIndicator color={colors.gold} style={styles.loadingIndicator} className="loadingIndicator" data-testid="loadingIndicator" />
       ) : (
         <FlatList
           data={filtered}
           keyExtractor={(o) => String(o.id)}
-          contentContainerStyle={styles.list}
+          contentContainerStyle={styles.list} className="list" data-testid="list"
           ListEmptyComponent={
-            <View style={styles.empty}>
-              <Text style={styles.emptyText}>No {filter} orders</Text>
+            <View style={styles.empty} className="empty" data-testid="empty">
+              <Text style={styles.emptyText} className="emptyText" data-testid="emptyText">No {filter} orders</Text>
             </View>
           }
           renderItem={({ item: order }) => (
-            <View style={styles.orderCard}>
-              <View style={styles.orderTop}>
-                <Text style={styles.orderId}>
+            <View style={styles.orderCard} className="orderCard" data-testid="orderCard">
+              <View style={styles.orderTop} className="orderTop" data-testid="orderTop">
+                <Text style={styles.orderId} className="orderId" data-testid="orderId">
                   #{String(order.id).slice(0, 8).toUpperCase()}
                 </Text>
                 <View
@@ -127,56 +127,56 @@ export default function StaffDashboard() {
                     { backgroundColor: STATUS_COLORS[order.status] },
                   ]}
                 >
-                  <Text style={styles.badgeText}>{order.status}</Text>
+                  <Text style={styles.badgeText} className="badgeText" data-testid="badgeText">{order.status}</Text>
                 </View>
               </View>
-              <Text style={styles.customer}>
+              <Text style={styles.customer} className="customer" data-testid="customer">
                 👤 {order.profiles?.full_name || "Unknown"}
               </Text>
-              <Text style={styles.time}>
+              <Text style={styles.time} className="time" data-testid="time">
                 {new Date(order.created_at).toLocaleTimeString("en-PH", {
                   timeStyle: "short",
                 } as any)}
               </Text>
 
               {order.order_items?.map((item, i) => (
-                <View key={i} style={styles.itemRow}>
-                  <Text style={styles.itemText}>
+                <View key={i} style={styles.itemRow} className="itemRow" data-testid="itemRow">
+                  <Text style={styles.itemText} className="itemText" data-testid="itemText">
                     {item.quantity}× {item.menu_items?.name}
                   </Text>
-                  <Text style={styles.itemPrice}>
+                  <Text style={styles.itemPrice} className="itemPrice" data-testid="itemPrice">
                     ₱{Number(item.subtotal).toFixed(2)}
                   </Text>
                 </View>
               ))}
 
               {order.notes ? (
-                <Text style={styles.notes}>📝 {order.notes}</Text>
+                <Text style={styles.notes} className="notes" data-testid="notes">📝 {order.notes}</Text>
               ) : null}
 
-              <View style={styles.totalRow}>
-                <Text style={styles.totalLabel}>Total</Text>
-                <Text style={styles.totalAmount}>
+              <View style={styles.totalRow} className="totalRow" data-testid="totalRow">
+                <Text style={styles.totalLabel} className="totalLabel" data-testid="totalLabel">Total</Text>
+                <Text style={styles.totalAmount} className="totalAmount" data-testid="totalAmount">
                   ₱{Number(order.total_amount).toFixed(2)}
                 </Text>
               </View>
 
-              <View style={styles.actions}>
+              <View style={styles.actions} className="actions" data-testid="actions">
                 {STATUS_NEXT[order.status] && (
                   <TouchableOpacity
-                    style={styles.advanceBtn}
+                    style={styles.advanceButton} className="advanceButton" data-testid="advanceButton"
                     onPress={() => handleAdvance(order)}
                   >
-                    <Text style={styles.advanceBtnText}>
+                    <Text style={styles.advanceButtonText} className="advanceButtonText" data-testid="advanceButtonText">
                       → Mark as {STATUS_NEXT[order.status]}
                     </Text>
                   </TouchableOpacity>
                 )}
                 <TouchableOpacity
-                  style={styles.receiptBtn}
+                  style={styles.receiptButton} className="receiptButton" data-testid="receiptButton"
                   onPress={() => handleReceipt(order)}
                 >
-                  <Text style={styles.receiptBtnText}>⬇ Receipt</Text>
+                  <Text style={styles.receiptButtonText} className="receiptButtonText" data-testid="receiptButtonText">⬇ Receipt</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -186,27 +186,27 @@ export default function StaffDashboard() {
 
       {/* Confirm advance modal */}
       <Modal visible={!!advanceOrder} transparent animationType="fade">
-        <View style={styles.overlay}>
-          <View style={styles.modal}>
-            <Text style={styles.modalEyebrow}>Update Status</Text>
-            <Text style={styles.modalTitle}>
+        <View style={styles.overlay} className="overlay" data-testid="overlay">
+          <View style={styles.modal} className="modal" data-testid="modal">
+            <Text style={styles.modalEyebrow} className="modalEyebrow" data-testid="modalEyebrow">Update Status</Text>
+            <Text style={styles.modalTitle} className="modalTitle" data-testid="modalTitle">
               Mark as "{advanceOrder ? STATUS_NEXT[advanceOrder.status] : ""}"?
             </Text>
-            <Text style={styles.modalDesc}>
+            <Text style={styles.modalDesc} className="modalDesc" data-testid="modalDesc">
               Order #{advanceOrder ? String(advanceOrder.id).slice(0, 8).toUpperCase() : ""}
             </Text>
-            <View style={styles.modalActions}>
+            <View style={styles.modalActions} className="modalActions" data-testid="modalActions">
               <TouchableOpacity
-                style={styles.modalBtnSecondary}
+                style={styles.modalBtnSecondary} className="modalBtnSecondary" data-testid="modalBtnSecondary"
                 onPress={() => setAdvanceOrder(null)}
               >
-                <Text style={styles.modalBtnSecondaryText}>Cancel</Text>
+                <Text style={styles.modalBtnSecondaryText} className="modalBtnSecondaryText" data-testid="modalBtnSecondaryText">Cancel</Text>
               </TouchableOpacity>
               <TouchableOpacity
-                style={styles.modalBtnPrimary}
+                style={styles.modalBtnPrimary} className="modalBtnPrimary" data-testid="modalBtnPrimary"
                 onPress={confirmAdvance}
               >
-                <Text style={styles.modalBtnPrimaryText}>Confirm</Text>
+                <Text style={styles.modalBtnPrimaryText} className="modalBtnPrimaryText" data-testid="modalBtnPrimaryText">Confirm</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -215,15 +215,15 @@ export default function StaffDashboard() {
 
       {/* Status message modal */}
       <Modal visible={showStatusMsg} transparent animationType="fade">
-        <View style={styles.overlay}>
-          <View style={styles.modal}>
-            <Text style={styles.modalEyebrow}>Notice</Text>
-            <Text style={styles.modalDesc}>{statusMsg}</Text>
+        <View style={styles.overlay} className="overlay" data-testid="overlay">
+          <View style={styles.modal} className="modal" data-testid="modal">
+            <Text style={styles.modalEyebrow} className="modalEyebrow" data-testid="modalEyebrow">Notice</Text>
+            <Text style={styles.modalDesc} className="modalDesc" data-testid="modalDesc">{statusMsg}</Text>
             <TouchableOpacity
-              style={styles.modalBtnPrimary}
+              style={styles.modalBtnPrimary} className="modalBtnPrimary" data-testid="modalBtnPrimary"
               onPress={() => setShowStatusMsg(false)}
             >
-              <Text style={styles.modalBtnPrimaryText}>OK</Text>
+              <Text style={styles.modalBtnPrimaryText} className="modalBtnPrimaryText" data-testid="modalBtnPrimaryText">OK</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -234,7 +234,7 @@ export default function StaffDashboard() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.espresso },
-  loader: { marginTop: 40 },
+  loadingIndicator: { marginTop: 40 },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -255,26 +255,26 @@ const styles = StyleSheet.create({
     fontSize: 26,
     marginTop: 4,
   },
-  signOutBtn: {
+  signOutButton: {
     borderWidth: 1,
     borderColor: "rgba(212,168,67,0.3)",
     paddingHorizontal: spacing.md,
     paddingVertical: 6,
   },
-  signOutText: {
+  signOutButtonText: {
     color: colors.textLight,
     fontSize: 10,
     letterSpacing: 2,
     textTransform: "uppercase",
   },
 
-  tabRow: {
+  statusTabsRow: {
     flexDirection: "row",
     borderBottomWidth: 1,
     borderBottomColor: colors.divider,
     marginHorizontal: spacing.lg,
   },
-  tab: {
+  statusTab: {
     flex: 1,
     paddingVertical: spacing.sm,
     alignItems: "center",
@@ -282,15 +282,15 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 4,
   },
-  tabActive: { borderBottomWidth: 2, borderBottomColor: colors.gold },
-  tabText: {
+  statusTabActive: { borderBottomWidth: 2, borderBottomColor: colors.gold },
+  statusTabText: {
     color: colors.textLight,
     fontSize: 9,
     letterSpacing: 2,
     textTransform: "uppercase",
   },
-  tabTextActive: { color: colors.gold },
-  tabBadge: {
+  statusTabTextActive: { color: colors.gold },
+  statusTabBadge: {
     backgroundColor: colors.gold,
     borderRadius: 10,
     width: 16,
@@ -298,7 +298,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  tabBadgeText: { color: colors.espresso, fontSize: 9, fontWeight: "700" },
+  statusTabBadgeText: { color: colors.espresso, fontSize: 9, fontWeight: "700" },
 
   list: { padding: spacing.lg, paddingBottom: 40 },
   empty: { alignItems: "center", paddingVertical: 60 },
@@ -368,27 +368,27 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     marginTop: spacing.md,
   },
-  advanceBtn: {
+  advanceButton: {
     flex: 1,
     backgroundColor: colors.gold,
     paddingVertical: 10,
     alignItems: "center",
   },
-  advanceBtnText: {
+  advanceButtonText: {
     color: colors.espresso,
     fontSize: 10,
     letterSpacing: 2,
     textTransform: "uppercase",
     fontWeight: "700",
   },
-  receiptBtn: {
+  receiptButton: {
     borderWidth: 1,
     borderColor: "rgba(212,168,67,0.4)",
     paddingVertical: 10,
     paddingHorizontal: spacing.md,
     alignItems: "center",
   },
-  receiptBtnText: {
+  receiptButtonText: {
     color: colors.gold,
     fontSize: 10,
     letterSpacing: 2,

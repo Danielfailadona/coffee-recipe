@@ -9,9 +9,9 @@ type Props = {
 
 export default function IconButton({ icon, label, onPress }: Props) {
   return (
-    <Pressable style={styles.iconButton} onPress={onPress}>
+    <Pressable style={styles.iconButton} className="iconButton" data-testid="iconButton" onPress={onPress}>
       <MaterialIcons name={icon} size={24} color="#fff" />
-      <Text style={styles.iconButtonLabel}>{label}</Text>
+      <Text style={styles.iconButtonLabel} className="iconButtonLabel" data-testid="iconButtonLabel">{label}</Text>
     </Pressable>
   );
 }

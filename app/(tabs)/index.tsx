@@ -38,14 +38,14 @@ export default function Index() {
 
   if (loading) {
     return (
-      <View style={styles.loader}>
+      <View style={styles.loader} className="loader" data-testid="loader">
         <ActivityIndicator color={colors.gold} size="large" />
       </View>
     );
   }
 
   return (
-    <View style={styles.container}>
+    <View style={styles.container} className="container" data-testid="container">
       <StatusBar barStyle="light-content" backgroundColor={colors.espresso} />
       <FlatList
         data={recipes}
@@ -53,32 +53,32 @@ export default function Index() {
         ListHeaderComponent={
           <View>
             {/* Header */}
-            <View style={styles.header}>
-              <Text style={styles.eyebrow}>Artisan Collection</Text>
-              <Text style={styles.title}>
-                Maison <Text style={styles.titleItalic}>Brew</Text>
+            <View style={styles.header} className="header" data-testid="header">
+              <Text style={styles.eyebrow} className="eyebrow" data-testid="eyebrow">Artisan Collection</Text>
+              <Text style={styles.title} className="title" data-testid="title">
+                Maison <Text style={styles.titleItalic} className="titleItalic" data-testid="titleItalic">Brew</Text>
               </Text>
-              <Text style={styles.subtitle}>
+              <Text style={styles.subtitle} className="subtitle" data-testid="subtitle">
                 Your private compendium of exceptional coffee
               </Text>
-              <GoldDivider style={styles.headerDivider} />
+              <GoldDivider style={styles.headerDivider} className="headerDivider" data-testid="headerDivider" />
             </View>
 
             {/* Add button */}
-            <View style={styles.addRow}>
+            <View style={styles.addRow} className="addRow" data-testid="addRow">
               <TouchableOpacity
-                style={styles.addBtn}
+                style={styles.addButton} className="addButton" data-testid="addButton"
                 activeOpacity={0.8}
                 onPress={() => router.push("/recipe/new")}
               >
-                <Text style={styles.addBtnText}>+ Add New Recipe</Text>
+                <Text style={styles.addButtonText} className="addButtonText" data-testid="addButtonText">+ Add New Recipe</Text>
               </TouchableOpacity>
             </View>
 
             {recipes.length === 0 && (
-              <View style={styles.empty}>
-                <Text style={styles.emptyCup}>☕</Text>
-                <Text style={styles.emptyText}>
+              <View style={styles.empty} className="empty" data-testid="empty">
+                <Text style={styles.emptyCup} className="emptyCup" data-testid="emptyCup">☕</Text>
+                <Text style={styles.emptyText} className="emptyText" data-testid="emptyText">
                   Your collection awaits its first creation.
                 </Text>
               </View>
@@ -100,16 +100,16 @@ export default function Index() {
             onDelete={() => confirmDelete(item.id, item.name)}
           />
         )}
-        contentContainerStyle={styles.list}
+        contentContainerStyle={styles.list} className="list" data-testid="list"
       />
 
       {/* Chat FAB */}
       <TouchableOpacity
-        style={styles.fab}
+        style={styles.floatingActionButton} className="floatingActionButton" data-testid="floatingActionButton"
         activeOpacity={0.85}
         onPress={() => router.push("/(tabs)/chat")}
       >
-        <Text style={styles.fabIcon}>☕</Text>
+        <Text style={styles.floatingActionButtonIcon} className="floatingActionButtonIcon" data-testid="floatingActionButtonIcon">☕</Text>
       </TouchableOpacity>
     </View>
   );
@@ -160,12 +160,12 @@ const styles = StyleSheet.create({
     marginTop: spacing.xl,
     marginBottom: spacing.lg,
   },
-  addBtn: {
+  addButton: {
     backgroundColor: colors.gold,
     paddingHorizontal: spacing.xl,
     paddingVertical: 14,
   },
-  addBtnText: {
+  addButtonText: {
     color: colors.espresso,
     fontSize: 11,
     letterSpacing: 3,
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
     fontFamily: "serif",
   },
 
-  fab: {
+  floatingActionButton: {
     position: "absolute",
     bottom: 32,
     right: 24,
@@ -196,5 +196,5 @@ const styles = StyleSheet.create({
     elevation: 8,
     boxShadow: "0px 4px 8px rgba(0,0,0,0.5)",
   },
-  fabIcon: { fontSize: 22 },
+  floatingActionButtonIcon: { fontSize: 22 },
 });

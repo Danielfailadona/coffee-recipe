@@ -44,22 +44,22 @@ export default function ChatScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={styles.container}
+      style={styles.container} className="container" data-testid="container"
       behavior={Platform.OS === "ios" ? "padding" : undefined}
       keyboardVerticalOffset={0}
     >
       {/* Nav bar */}
-      <View style={styles.navBar}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.navBtn}>
-          <Text style={styles.navBtnText}>← Back</Text>
+      <View style={styles.navBar} className="navBar" data-testid="navBar">
+        <TouchableOpacity onPress={() => router.back()} style={styles.navigationButton} className="navigationButton" data-testid="navigationButton">
+          <Text style={styles.navigationButtonText} className="navigationButtonText" data-testid="navigationButtonText">← Back</Text>
         </TouchableOpacity>
-        <View style={styles.navCenter}>
-          <View style={styles.avatar}>
-            <Text style={styles.avatarIcon}>☕</Text>
+        <View style={styles.navCenter} className="navCenter" data-testid="navCenter">
+          <View style={styles.avatar} className="avatar" data-testid="avatar">
+            <Text style={styles.avatarIcon} className="avatarIcon" data-testid="avatarIcon">☕</Text>
           </View>
           <View>
-            <Text style={styles.navTitle}>Barista</Text>
-            <Text style={styles.navSub}>Coffee AI Assistant</Text>
+            <Text style={styles.navTitle} className="navTitle" data-testid="navTitle">Barista</Text>
+            <Text style={styles.navSub} className="navSub" data-testid="navSub">Coffee AI Assistant</Text>
           </View>
         </View>
 
@@ -70,15 +70,15 @@ export default function ChatScreen() {
         ref={listRef}
         data={messages}
         keyExtractor={(_, i) => String(i)}
-        contentContainerStyle={styles.messageList}
+        contentContainerStyle={styles.messageList} className="messageList" data-testid="messageList"
         renderItem={({ item }) => (
           <View
             style={[
-              styles.msgWrap,
-              item.role === "user" ? styles.msgWrapUser : styles.msgWrapBot,
+              styles.messageWrapper,
+              item.role === "user" ? styles.messageWrapperUser : styles.messageWrapperBot,
             ]}
           >
-            <Text style={styles.msgName}>
+            <Text style={styles.messageAuthor} className="messageAuthor" data-testid="messageAuthor">
               {item.role === "user" ? "You" : "Barista"}
             </Text>
             <View
@@ -102,10 +102,10 @@ export default function ChatScreen() {
         )}
         ListFooterComponent={
           typing ? (
-            <View style={[styles.msgWrap, styles.msgWrapBot]}>
-              <Text style={styles.msgName}>Barista</Text>
+            <View style={[styles.messageWrapper, styles.messageWrapperBot]} className="messageWrapper" data-testid="messageWrapper">
+              <Text style={styles.messageAuthor} className="messageAuthor" data-testid="messageAuthor">Barista</Text>
               <View
-                style={[styles.bubble, styles.bubbleBot, styles.typingBubble]}
+                style={[styles.bubble, styles.bubbleBot, styles.typingBubble]} className="bubble" data-testid="bubble"
               >
                 <ActivityIndicator color={colors.gold} size="small" />
               </View>
@@ -116,24 +116,24 @@ export default function ChatScreen() {
 
       {/* Suggestion pills */}
       {showSugg && messages.length === 1 && (
-        <View style={styles.suggRow}>
+        <View style={styles.suggestionsRow} className="suggestionsRow" data-testid="suggestionsRow">
           {SUGGESTIONS.map((s) => (
             <TouchableOpacity
               key={s}
-              style={styles.suggPill}
+              style={styles.suggestionPill} className="suggestionPill" data-testid="suggestionPill"
               onPress={() => handleSend(s)}
               activeOpacity={0.75}
             >
-              <Text style={styles.suggText}>{s}</Text>
+              <Text style={styles.suggestionText} className="suggestionText" data-testid="suggestionText">{s}</Text>
             </TouchableOpacity>
           ))}
         </View>
       )}
 
       {/* Input bar */}
-      <View style={styles.inputBar}>
+      <View style={styles.inputBar} className="inputBar" data-testid="inputBar">
         <TextInput
-          style={styles.inputField}
+          style={styles.inputField} className="inputField" data-testid="inputField"
           value={input}
           onChangeText={setInput}
           placeholder="Ask Barista anything..."
@@ -142,12 +142,12 @@ export default function ChatScreen() {
           maxLength={500}
         />
         <TouchableOpacity
-          style={[styles.sendBtn, !input.trim() && styles.sendBtnDisabled]}
+          style={[styles.sendButton, !input.trim() && styles.sendButtonDisabled]} className="sendButton" data-testid="sendButton"
           onPress={() => handleSend()}
           disabled={!input.trim()}
           activeOpacity={0.7}
         >
-          <Text style={styles.sendIcon}>→</Text>
+          <Text style={styles.sendIcon} className="sendIcon" data-testid="sendIcon">→</Text>
         </TouchableOpacity>
       </View>
 
@@ -167,8 +167,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.divider,
   },
-  navBtn: { paddingVertical: 4, minWidth: 40 },
-  navBtnText: { color: colors.gold, fontSize: 13 },
+  navigationButton: { paddingVertical: 4, minWidth: 40 },
+  navigationButtonText: { color: colors.gold, fontSize: 13 },
   navCenter: { flexDirection: "row", alignItems: "center", gap: spacing.md },
   avatar: {
     width: 40,
@@ -188,10 +188,10 @@ const styles = StyleSheet.create({
   navSub: { color: colors.textLight, fontSize: 11, marginTop: 2 },
 
   messageList: { paddingHorizontal: spacing.lg, paddingVertical: spacing.md },
-  msgWrap: { marginBottom: spacing.lg, flexDirection: "row", gap: spacing.sm },
-  msgWrapUser: { justifyContent: "flex-end" },
-  msgWrapBot: { justifyContent: "flex-start" },
-  msgName: {
+  messageWrapper: { marginBottom: spacing.lg, flexDirection: "row", gap: spacing.sm },
+  messageWrapperUser: { justifyContent: "flex-end" },
+  messageWrapperBot: { justifyContent: "flex-start" },
+  messageAuthor: {
     color: colors.textLight,
     fontSize: 11,
     marginBottom: 4,
@@ -214,14 +214,14 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
   },
 
-  suggRow: {
+  suggestionsRow: {
     flexDirection: "row",
     flexWrap: "wrap",
     gap: spacing.sm,
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.md,
   },
-  suggPill: {
+  suggestionPill: {
     backgroundColor: colors.roastLight,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.gold,
   },
-  suggText: { color: colors.gold, fontSize: 12, fontWeight: "500" },
+  suggestionText: { color: colors.gold, fontSize: 12, fontWeight: "500" },
 
   inputBar: {
     flexDirection: "row",
@@ -250,7 +250,7 @@ const styles = StyleSheet.create({
     maxHeight: 100,
     fontSize: 14,
   },
-  sendBtn: {
+  sendButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
@@ -258,6 +258,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  sendBtnDisabled: { opacity: 0.4 },
+  sendButtonDisabled: { opacity: 0.4 },
   sendIcon: { fontSize: 18, color: colors.espresso, fontWeight: "600" },
 });
